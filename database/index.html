@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sân Pickleball 50B Nguyễn Du — Website Quản Lý & Đặt Sân</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Vue 3 -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#f0f9ff', 500: '#0284c7', 600: '#0369a1', 900: '#0c4a6e' },
+            pickle: { 500: '#10b981', 600: '#059669', dark: '#064e3b' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans">
+  <div id="app" class="flex flex-col min-h-screen">
+
+    <!-- TOP HEADER -->
+    <header class="bg-slate-950 border-b border-slate-800 sticky top-0 z-50 shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+        <!-- Logo & Location -->
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-sky-500 flex items-center justify-center text-white shadow-md">
+            <i class="fa-solid fa-table-tennis-paddle-ball text-xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <h1 class="font-extrabold text-lg text-white tracking-wide">PICKLEBALL 50B NGUYỄN DU</h1>
+              <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Cơ sở Tân Bình</span>
+            </div>
+            <p class="text-xs text-slate-400">50B Nguyễn Du, Phường Bến Nghé, Quận 1, TP.HCM • Hotline: 028.3899.9999</p>
+          </div>
+        </div>
+
+        <!-- 4 PORTAL SWITCHER TABS -->
+        <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800">
+          <button @click="currentPortal = 'customer'" :class="currentPortal === 'customer' ? 'bg-sky-600 text-white shadow' : 'text-slate-400 hover:text-white'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+            <i class="fa-solid fa-user"></i>
+            <span>[A] Khách Hàng (/)</span>
+          </button>
+          <button @click="currentPortal = 'staff'" :class="currentPortal === 'staff' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-white'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+            <i class="fa-solid fa-headset"></i>
+            <span>[B] Vận Hành (/staff)</span>
+          </button>
+          <button @click="currentPortal = 'manager'" :class="currentPortal === 'manager' ? 'bg-amber-600 text-white shadow' : 'text-slate-400 hover:text-white'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>[C] Quản Lý (/manager)</span>
+          </button>
+          <button @click="currentPortal = 'admin'" :class="currentPortal === 'admin' ? 'bg-rose-600 text-white shadow' : 'text-slate-400 hover:text-white'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>[D] Quản Trị (/admin)</span>
+          </button>
+        </div>
+
+        <!-- Active Persona Tag -->
+        <div class="hidden md:flex items-center space-x-2 text-xs">
+          <span class="text-slate-400">Đang truy cập:</span>
+          <span v-if="currentPortal === 'customer'" class="px-2 py-1 rounded bg-sky-950 text-sky-300 border border-sky-800">
+            <i class="fa-solid fa-circle-check text-sky-400 mr-1"></i>{{ customerMode === 'guest' ? 'Khách Vãng Lai (Guest Checkout)' : 'Thành Viên VIP (Member)' }}
+          </span>
+          <span v-if="currentPortal === 'staff'" class="px-2 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+            <i class="fa-solid fa-user-tie text-emerald-400 mr-1"></i>Lê Văn Trực Ca (Staff) & HLV Phạm
+          </span>
+          <span v-if="currentPortal === 'manager'" class="px-2 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800">
+            <i class="fa-solid fa-briefcase text-amber-400 mr-1"></i>Trần Chủ Sân (Manager)
+          </span>
+          <span v-if="currentPortal === 'admin'" class="px-2 py-1 rounded bg-rose-950 text-rose-300 border border-rose-800">
+            <i class="fa-solid fa-laptop-code text-rose-400 mr-1"></i>Nguyễn Quản Trị (Admin Kỹ Thuật)
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 space-y-6">
+
+      <!-- =================================================================== -->
+      <!-- PORTAL A: KHÁCH HÀNG (CUSTOMER PORTAL) -->
+      <!-- =================================================================== -->
+      <section v-if="currentPortal === 'customer'" class="space-y-6">
+        <!-- Banner & Persona Toggle -->
+        <div class="bg-gradient-to-r from-sky-900/60 to-slate-900 border border-sky-800/50 rounded-2xl p-6 shadow-xl flex flex-col md:flex-row justify-between items-center gap-4">
+          <div>
+            <div class="flex items-center space-x-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded text-xs font-bold uppercase bg-sky-500/20 text-sky-400 border border-sky-500/30">Cổng Đặt Sân Trực Tuyến</span>
+              <span class="text-xs text-slate-400">• Sân 50B Nguyễn Du</span>
+            </div>
+            <h2 class="text-2xl font-black text-white">Lịch Sân Trống & Đặt Giờ Chơi Realtime</h2>
+            <p class="text-sm text-slate-300 mt-1">Khung giờ vàng 17:00 - 21:00 (200.000đ/h) • Khung thường (120.000đ/h) • Có hỗ trợ thuê vợt Carbon Pro.</p>
+          </div>
+          <!-- Toggle Guest vs Member -->
+          <div class="flex items-center bg-slate-950 p-1.5 rounded-xl border border-slate-700">
+            <button @click="customerMode = 'guest'" :class="customerMode === 'guest' ? 'bg-sky-600 text-white font-bold' : 'text-slate-400'" class="px-3 py-1.5 rounded-lg text-xs transition">
+              <i class="fa-solid fa-bolt mr-1"></i>Khách Vãng Lai (Đặt Nhanh OTP)
+            </button>
+            <button @click="customerMode = 'member'" :class="customerMode === 'member' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400'" class="px-3 py-1.5 rounded-lg text-xs transition">
+              <i class="fa-solid fa-crown mr-1 text-amber-300"></i>Khách Quen (Thành Viên VIP)
+            </button>
+          </div>
+        </div>
+
+        <!-- Member info badge (if in Member mode) -->
+        <div v-if="customerMode === 'member'" class="bg-slate-800/80 border border-emerald-500/30 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-lg">
+              <i class="fa-solid fa-gem"></i>
+            </div>
+            <div>
+              <div class="font-bold text-white flex items-center space-x-2">
+                <span>{{ state.member.full_name }}</span>
+                <span class="px-2 py-0.2 text-[10px] bg-amber-500 text-slate-900 font-extrabold rounded-full">HẠNG {{ state.member.tier }}</span>
+              </div>
+              <p class="text-xs text-slate-400">SĐT: {{ state.member.phone }} • Điểm thưởng: <span class="text-amber-400 font-bold">{{ state.member.points_balance }} pts</span></p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-4">
+            <div class="text-right">
+              <div class="text-xs text-slate-400">Số dư ví trả trước:</div>
+              <div class="text-lg font-black text-emerald-400">{{ formatVND(state.member.wallet_balance) }}</div>
+            </div>
+            <div v-if="state.vouchers.length" class="px-3 py-1.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-xs text-rose-300">
+              <i class="fa-solid fa-ticket mr-1"></i>Có 1 Voucher đền bù sự cố (-50%)
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 SÂN PICKLEBALL 50B NGUYỄN DU -->
+        <div>
+          <h3 class="text-base font-bold text-white mb-3 flex items-center space-x-2">
+            <i class="fa-solid fa-layer-group text-sky-400"></i>
+            <span>SƠ ĐỒ TRẠNG THÁI 4 SÂN (LIVE)</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div v-for="court in state.courts" :key="court.id" 
+                 :class="court.status === 'EMERGENCY_LOCKED' ? 'border-rose-600 bg-rose-950/20' : 'border-slate-800 bg-slate-850'"
+                 class="border rounded-2xl p-4 flex flex-col justify-between hover:border-slate-700 transition">
+              <div>
+                <div class="flex justify-between items-start mb-2">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                    {{ court.court_type === 'INDOOR' ? 'Trong nhà' : 'Ngoài trời có mái' }}
+                  </span>
+                  <!-- Status badge -->
+                  <span v-if="court.status === 'ACTIVE'" class="flex items-center space-x-1 text-xs font-semibold text-emerald-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Sẵn Sàng</span>
+                  </span>
+                  <span v-else class="flex items-center space-x-1 text-xs font-bold text-rose-400 bg-rose-950 px-2 py-0.5 rounded border border-rose-800">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Khóa Sự Cố</span>
+                  </span>
+                </div>
+                <h4 class="font-extrabold text-base text-white">{{ court.name }}</h4>
+                <p class="text-xs text-slate-400 mt-1">Giá chuẩn: {{ formatVND(court.hourly_rate_standard) }}/h</p>
+                <div class="mt-2 text-xs text-sky-400 font-medium">
+                  <i class="fa-regular fa-clock mr-1"></i>Khung 18:00 - 20:00 tối nay
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-slate-800">
+                <button v-if="court.status === 'ACTIVE'" @click="openBookingModal(court)" class="w-full py-2 bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 text-white rounded-xl text-xs font-bold transition shadow">
+                  <i class="fa-solid fa-calendar-check mr-1"></i>Đặt Ngay (2h)
+                </button>
+                <button v-else disabled class="w-full py-2 bg-slate-800 text-slate-500 rounded-xl text-xs font-semibold cursor-not-allowed">
+                  Tạm Ngưng Phục Vụ
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tra cứu mã đặt sân cho Khách vãng lai -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-sky-400">
+              <i class="fa-solid fa-qrcode text-lg"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-sm">Tra Cứu Vé QR Check-in (Khách Vãng Lai)</h4>
+              <p class="text-xs text-slate-400">Nhập mã đơn (VD: PKB-20261016-G01) hoặc Số điện thoại để mở lại mã vé vào sân.</p>
+            </div>
+          </div>
+          <div class="flex w-full md:w-auto space-x-2">
+            <input v-model="lookupCode" type="text" placeholder="Nhập mã đơn hoặc SĐT..." class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500 w-full md:w-64">
+            <button @click="doLookup" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-bold whitespace-nowrap">
+              Tra Cứu
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- PORTAL B: VẬN HÀNH CA (STAFF PORTAL - /staff) -->
+      <!-- =================================================================== -->
+      <section v-if="currentPortal === 'staff'" class="space-y-6">
+        <!-- Staff Top Bar -->
+        <div class="bg-gradient-to-r from-emerald-950 to-slate-900 border border-emerald-800/60 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center space-x-2 mb-1">
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">CỔNG B · VẬN HÀNH CA TRỰC</span>
+              <span class="text-xs text-slate-400">• Ca Chiều - Tối (14:00 - 22:00)</span>
+            </div>
+            <h2 class="text-xl font-black text-white">Bàn Làm Việc Nhân Viên: Lê Văn Trực Ca</h2>
+            <p class="text-xs text-slate-300">Nhiệm vụ: Check-in đón khách, Thu ngân POS quầy, Đặt sân hộ khách Walk-in, <b>Khóa khẩn cấp xử lý sự cố</b>.</p>
+          </div>
+          <!-- Quick action buttons -->
+          <div class="flex flex-wrap gap-2">
+            <button @click="openWalkinModal" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center space-x-1.5 shadow">
+              <i class="fa-solid fa-plus-circle"></i>
+              <span>Đặt Hộ Khách Walk-in</span>
+            </button>
+            <button @click="openEmergencyModal" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center space-x-1.5 shadow animate-pulse">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>Báo Sự Cố / Khóa Khẩn Cấp</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Left 2 Cols: Live Court Matrix & Today's Bookings -->
+          <div class="lg:col-span-2 space-y-6">
+            <!-- Live Court Grid -->
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5">
+              <h3 class="text-sm font-bold text-white mb-3 flex items-center justify-between">
+                <span><i class="fa-solid fa-chalkboard text-emerald-400 mr-2"></i>SƠ ĐỒ TRẠNG THÁI SÂN CA HIỆN TẠI</span>
+                <span class="text-xs text-slate-400">Tự động cập nhật 5s/lần</span>
+              </h3>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div v-for="court in state.courts" :key="court.id"
+                     :class="court.status === 'EMERGENCY_LOCKED' ? 'border-rose-500 bg-rose-950/40 text-rose-200' : 'border-slate-700 bg-slate-900 text-white'"
+                     class="border rounded-xl p-3 text-center relative overflow-hidden">
+                  <div class="text-xs font-bold">{{ court.name }}</div>
+                  <div class="mt-2 font-black text-sm">
+                    <span v-if="court.status === 'EMERGENCY_LOCKED'" class="text-rose-400">KHÓA SỰ CỐ</span>
+                    <span v-else class="text-emerald-400">SẴN SÀNG</span>
+                  </div>
+                  <div class="mt-2">
+                    <button v-if="court.status === 'ACTIVE'" @click="quickLockCourt(court.id)" class="text-[11px] px-2 py-1 bg-rose-900/60 hover:bg-rose-800 text-rose-300 rounded">
+                      Khóa sự cố
+                    </button>
+                    <span v-else class="text-[10px] text-rose-400 italic">Đã báo quản lý</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Booking List & Check-in QR Table -->
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5">
+              <h3 class="text-sm font-bold text-white mb-3 flex items-center justify-between">
+                <span><i class="fa-solid fa-list-check text-sky-400 mr-2"></i>DANH SÁCH ĐƠN ĐẶT SÂN & CHECK-IN ĐÓN KHÁCH</span>
+                <span class="text-xs text-slate-400">{{ state.bookings.length }} đơn</span>
+              </h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="text-slate-400 border-b border-slate-800 pb-2">
+                    <tr>
+                      <th class="py-2">Mã Đơn</th>
+                      <th>Khách Hàng</th>
+                      <th>Sân & Giờ</th>
+                      <th>Loại Đơn</th>
+                      <th>Thanh Toán</th>
+                      <th class="text-right">Hành Động</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/60">
+                    <tr v-for="b in state.bookings" :key="b.id" class="hover:bg-slate-900/40">
+                      <td class="py-2.5 font-mono text-sky-400 font-bold">{{ b.booking_code }}</td>
+                      <td>
+                        <div class="font-semibold text-white">{{ b.user_id ? b.member_name : b.guest_name }}</div>
+                        <div class="text-[10px] text-slate-400">{{ b.guest_phone || 'Hội viên' }}</div>
+                      </td>
+                      <td>
+                        <div class="font-medium text-slate-200">{{ b.court_name }}</div>
+                        <div class="text-[10px] text-slate-400">{{ b.start_time.substring(0,5) }} - {{ b.end_time.substring(0,5) }}</div>
+                      </td>
+                      <td>
+                        <span :class="b.booking_type.includes('GUEST') ? 'bg-amber-950 text-amber-300 border-amber-800' : (b.booking_type.includes('WALKIN') ? 'bg-purple-950 text-purple-300 border-purple-800' : 'bg-sky-950 text-sky-300 border-sky-800')"
+                              class="px-1.5 py-0.5 rounded text-[10px] font-bold border">
+                          {{ b.booking_type.replace('ONLINE_', '').replace('OFFLINE_', '') }}
+                        </span>
+                      </td>
+                      <td>
+                        <span class="text-emerald-400 font-bold">{{ formatVND(b.final_amount) }}</span>
+                      </td>
+                      <td class="text-right">
+                        <button v-if="!b.check_in_at" @click="doCheckin(b.id)" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-[11px] font-bold">
+                          <i class="fa-solid fa-qrcode mr-1"></i>Check-in
+                        </button>
+                        <span v-else class="text-xs text-slate-400 font-medium">
+                          <i class="fa-solid fa-check-double text-emerald-400 mr-1"></i>Đã vào sân
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Col: POS Retail & Coach Zone -->
+          <div class="space-y-6">
+            <!-- Máy POS Bán hàng tại quầy -->
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5">
+              <h3 class="text-sm font-bold text-white mb-3 flex items-center justify-between">
+                <span><i class="fa-solid fa-cash-register text-emerald-400 mr-2"></i>MÁY POS BÁN HÀNG TẠI QUẦY</span>
+                <span class="text-xs text-emerald-400 font-mono">Ca #1 Đang mở</span>
+              </h3>
+              <div class="space-y-2 mb-4">
+                <div v-for="p in state.products" :key="p.id" class="flex justify-between items-center p-2 rounded-lg bg-slate-900 border border-slate-800">
+                  <div>
+                    <div class="text-xs font-bold text-white">{{ p.name }}</div>
+                    <div class="text-[10px] text-slate-400">{{ formatVND(p.sale_price) }} • Tồn: {{ p.stock_quantity }}</div>
+                  </div>
+                  <button @click="buyPOS(p.id)" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs font-bold">
+                    + Bán
+                  </button>
+                </div>
+              </div>
+              <div class="text-[11px] text-slate-400 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                <i class="fa-solid fa-circle-info text-sky-400 mr-1"></i>Bấm "+ Bán" sẽ tự động sinh hóa đơn POS và trừ trực tiếp vào kho hàng của ca trực.
+              </div>
+            </div>
+
+            <!-- Khu Vực HLV Cơ Hữu (Coach Phạm) -->
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5">
+              <div class="flex items-center space-x-2 mb-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">CỔNG HLV CƠ HỮU</span>
+              </div>
+              <h4 class="text-sm font-bold text-white">{{ state.coach_class.name }}</h4>
+              <p class="text-xs text-slate-400 mt-0.5">HLV phụ trách: {{ state.coach_class.coach_name }} • {{ state.coach_class.court_name }}</p>
+              <div class="mt-3 p-3 bg-purple-950/30 border border-purple-800/40 rounded-xl space-y-2">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="font-semibold text-white">Học viên: Đặng Thành Viên</span>
+                  <button @click="markAttendance('Đặng Thành Viên')" class="px-2 py-1 bg-purple-600 hover:bg-purple-500 text-white rounded text-[10px] font-bold">
+                    <i class="fa-solid fa-check mr-1"></i>Điểm Danh
+                  </button>
+                </div>
+                <div class="flex justify-between items-center text-xs">
+                  <span class="font-semibold text-white">Học viên: Trần Minh Đức</span>
+                  <button @click="markAttendance('Trần Minh Đức')" class="px-2 py-1 bg-purple-600 hover:bg-purple-500 text-white rounded text-[10px] font-bold">
+                    <i class="fa-solid fa-check mr-1"></i>Điểm Danh
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- PORTAL C: QUẢN LÝ CƠ SỞ (/manager) -->
+      <!-- =================================================================== -->
+      <section v-if="currentPortal === 'manager'" class="space-y-6">
+        <div class="bg-gradient-to-r from-amber-950 to-slate-900 border border-amber-800/60 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center space-x-2 mb-1">
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">CỔNG C · QUẢN LÝ KINH DOANH</span>
+              <span class="text-xs text-slate-400">• Cơ sở: 50B Nguyễn Du</span>
+            </div>
+            <h2 class="text-xl font-black text-white">Chủ Sân / Giám Đốc Điều Hành: Trần Chủ Sân</h2>
+            <p class="text-xs text-slate-300">Xem doanh thu, kiểm soát hợp đồng HLV tự do B2B, duyệt nghiệm thu sự cố mở lại sân.</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-slate-400">Doanh thu tạm tính hôm nay:</span>
+            <div class="text-2xl font-black text-emerald-400">1.255.000 VND</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Stat Cards -->
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Tỷ lệ lấp đầy sân (Occupancy)</div>
+            <div class="text-2xl font-black text-white mt-1">75.0%</div>
+            <div class="text-xs text-emerald-400 mt-1"><i class="fa-solid fa-arrow-trend-up mr-1"></i>Giờ vàng 18h-20h kín 100%</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Số lượt đặt sân hôm nay</div>
+            <div class="text-2xl font-black text-white mt-1">{{ state.bookings.length }} đơn</div>
+            <div class="text-xs text-sky-400 mt-1">Online: {{ state.bookings.filter(b=>b.booking_type.includes('ONLINE')).length }} • Quầy: {{ state.bookings.filter(b=>b.booking_type.includes('WALKIN')).length }}</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Sự cố đang chờ xử lý</div>
+            <div class="text-2xl font-black text-rose-400 mt-1">{{ state.incidents.filter(i=>i.status==='EMERGENCY_LOCKED').length }} sự cố</div>
+            <div class="text-xs text-slate-400 mt-1">Đã cấp 1 Voucher đền bù 50%</div>
+          </div>
+        </div>
+
+        <!-- Hợp Đồng HLV Tự Do B2B & Quản Lý Sự Cố -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Hợp đồng HLV Tự Do B2B -->
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-white mb-3 flex items-center justify-between">
+              <span><i class="fa-solid fa-file-contract text-amber-400 mr-2"></i>HỢP ĐỒNG THUÊ SÂN CỐ ĐỊNH (HLV TỰ DO B2B)</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">HỢP ĐỒNG HIỆU LỰC</span>
+            </h3>
+            <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-2 text-xs">
+              <div class="flex justify-between"><span class="text-slate-400">HLV Đối tác:</span> <span class="font-bold text-white">{{ state.freelance_contract.coach_name }}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Sân thuê cố định:</span> <span class="font-bold text-white">{{ state.freelance_contract.court_name }}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Khung giờ:</span> <span class="font-bold text-amber-400">{{ state.freelance_contract.recurring_days }} (19:00 - 21:00)</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Tiền thuê tháng:</span> <span class="font-bold text-emerald-400">{{ formatVND(state.freelance_contract.monthly_fee) }}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Tiền cọc giữ sân:</span> <span class="font-bold text-slate-300">{{ formatVND(state.freelance_contract.deposit_amount) }}</span></div>
+              <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+                <b>Quy chế hủy:</b> Báo trước ít nhất 24 giờ để được hoàn tiền vào Ví cấn trừ. Hủy trễ phạt 100% cọc.
+              </div>
+            </div>
+          </div>
+
+          <!-- Duyệt Nghiệm Thu Sự Cố Cơ Sở Vật Chất -->
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-white mb-3 flex items-center justify-between">
+              <span><i class="fa-solid fa-screwdriver-wrench text-rose-400 mr-2"></i>NGHIỆM THU SỰ CỐ & MỞ LẠI SÂN</span>
+              <span class="text-xs text-slate-400">{{ state.incidents.length }} báo cáo</span>
+            </h3>
+            <div class="space-y-3">
+              <div v-for="inc in state.incidents" :key="inc.id" class="p-3 rounded-xl border" :class="inc.status === 'EMERGENCY_LOCKED' ? 'bg-rose-950/20 border-rose-800' : 'bg-slate-900 border-slate-800'">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <span class="text-xs font-bold text-white">{{ inc.court_name }}: {{ inc.incident_type }}</span>
+                    <p class="text-xs text-slate-400 mt-1">{{ inc.description }}</p>
+                    <p class="text-[10px] text-slate-500 mt-1">Báo cáo bởi: {{ inc.reporter_name }} • Bằng chứng: {{ inc.proof_image_url }}</p>
+                  </div>
+                  <div>
+                    <button v-if="inc.status === 'EMERGENCY_LOCKED'" @click="resolveIncident(inc.court_id)" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold shadow">
+                      <i class="fa-solid fa-check-circle mr-1"></i>Nghiệm Thu & Mở Lại
+                    </button>
+                    <span v-else class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Đã Mở Lại Sân</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- PORTAL D: QUẢN TRỊ KỸ THUẬT (/admin) -->
+      <!-- =================================================================== -->
+      <section v-if="currentPortal === 'admin'" class="space-y-6">
+        <div class="bg-gradient-to-r from-rose-950 to-slate-900 border border-rose-800/60 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center space-x-2 mb-1">
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">CỔNG D · QUẢN TRỊ HỆ THỐNG KỸ THUẬT</span>
+              <span class="text-xs text-slate-400">• Chuẩn Phân Quyền Least Privilege</span>
+            </div>
+            <h2 class="text-xl font-black text-white">Quản Trị Viên: Nguyễn Quản Trị (Admin)</h2>
+            <p class="text-xs text-slate-300">
+              <i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1"></i>
+              <b>Đặc điểm cốt lõi:</b> Admin KHÔNG có quyền đặt sân, check-in hay thu ngân POS. Chỉ phụ trách cấu hình API, phân quyền và giám sát Audit Logs.
+            </p>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30">
+              <i class="fa-solid fa-server mr-1"></i>SQLite DB: OK
+            </span>
+          </div>
+        </div>
+
+        <!-- Audit Logs Table -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-sm font-bold text-white mb-3 flex items-center justify-between">
+            <span><i class="fa-solid fa-clipboard-list text-rose-400 mr-2"></i>NHẬT KÝ THAO TÁC HỆ THỐNG (AUDIT LOGS REALTIME)</span>
+            <span class="text-xs text-slate-400">Ghi nhận mọi hành vi của Nhân viên & Khách</span>
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="text-slate-400 border-b border-slate-800 pb-2">
+                <tr>
+                  <th class="py-2">Thời Gian</th>
+                  <th>Người Thực Hiện</th>
+                  <th>Hành Động</th>
+                  <th>Bảng & Bản Ghi</th>
+                  <th>Chi Tiết Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/60 font-mono">
+                <tr v-for="log in state.audit_logs" :key="log.id" class="hover:bg-slate-900/40">
+                  <td class="py-2 text-slate-400">{{ log.created_at }}</td>
+                  <td class="text-white font-semibold">{{ log.user_name || 'Khách Vãng Lai' }} ({{ log.role_name || 'GUEST' }})</td>
+                  <td>
+                    <span :class="log.action.includes('EMERGENCY') ? 'text-rose-400 font-bold' : (log.action.includes('WALKIN') ? 'text-purple-400' : 'text-emerald-400')">
+                      {{ log.action }}
+                    </span>
+                  </td>
+                  <td class="text-slate-400">{{ log.target_table }} #{{ log.record_id }}</td>
+                  <td class="text-slate-300 font-sans">{{ log.details }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+      Pickleball Court Management System • Cơ sở 50B Nguyễn Du, Bến Nghé, Q.1, TP.HCM • Đồ án Phân tích Thiết kế Hệ thống
+    </footer>
+
+    <!-- MODAL ĐẶT SÂN KHÁCH HÀNG -->
+    <div v-if="showBookingModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-bold text-white text-base">Xác Nhận Đặt {{ selectedCourt.name }}</h3>
+          <button @click="showBookingModal = false" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+
+        <div v-if="customerMode === 'guest'" class="space-y-3">
+          <div class="p-3 bg-sky-950/40 border border-sky-800/40 rounded-xl text-xs text-sky-300">
+            <i class="fa-solid fa-bolt mr-1 text-amber-400"></i>Đặt nhanh không cần mật khẩu. Chỉ cần Tên và Số điện thoại để nhận mã QR vào sân.
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Họ và tên của bạn:</label>
+            <input v-model="guestForm.name" type="text" placeholder="VD: Nguyễn Văn Nam" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Số điện thoại nhận vé QR:</label>
+            <input v-model="guestForm.phone" type="text" placeholder="VD: 0912345678" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white">
+          </div>
+          <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center">
+            <span class="text-xs text-slate-400">Tổng tiền giờ vàng (2h):</span>
+            <span class="text-base font-black text-emerald-400">400.000 VND</span>
+          </div>
+          <button @click="confirmGuestBooking" class="w-full py-2.5 bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 text-white rounded-xl text-xs font-bold shadow">
+            Quét VietQR & Hoàn Tất Đặt Sân
+          </button>
+        </div>
+
+        <div v-else class="space-y-3">
+          <div class="p-3 bg-emerald-950/40 border border-emerald-800/40 rounded-xl text-xs text-emerald-300">
+            <i class="fa-solid fa-crown mr-1 text-amber-300"></i>Tài khoản: Đặng Thành Viên (Hạng GOLD). Giảm ngay 10% tiền sân.
+          </div>
+          <div class="flex items-center space-x-2 text-xs text-slate-300">
+            <input v-model="memberForm.useVoucher" type="checkbox" id="vouch">
+            <label for="vouch">Áp dụng Voucher đền bù sự cố (-100.000đ)</label>
+          </div>
+          <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1">
+            <div class="flex justify-between text-xs text-slate-400"><span>Giá gốc (2h):</span><span>400.000 VND</span></div>
+            <div class="flex justify-between text-xs text-emerald-400"><span>Giảm hạng Gold (10%):</span><span>-40.000 VND</span></div>
+            <div v-if="memberForm.useVoucher" class="flex justify-between text-xs text-rose-400"><span>Voucher đền bù:</span><span>-100.000 VND</span></div>
+            <div class="flex justify-between text-sm font-black text-white pt-2 border-t border-slate-800">
+              <span>Trừ từ Ví nội bộ:</span>
+              <span class="text-emerald-400">{{ memberForm.useVoucher ? '260.000 VND' : '360.000 VND' }}</span>
+            </div>
+          </div>
+          <button @click="confirmMemberBooking" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow">
+            Xác Nhận Thanh Toán Bằng Ví
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL KHÓA KHẨN CẤP SÂN -->
+    <div v-if="showEmergencyModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="bg-slate-900 border border-rose-800/60 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-bold text-rose-400 text-base flex items-center space-x-2">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>Báo Sự Cố & Khóa Sân Khẩn Cấp</span>
+          </h3>
+          <button @click="showEmergencyModal = false" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Chọn sân gặp sự cố:</label>
+            <select v-model="incidentForm.courtId" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white">
+              <option v-for="c in state.courts" :key="c.id" :value="c.id">{{ c.name }}</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Loại sự cố:</label>
+            <select v-model="incidentForm.type" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white">
+              <option value="BROKEN_NET">Rách / Đứt Cáp Lưới</option>
+              <option value="LIGHT_FAILURE">Mất Điện / Chập Đèn Chiếu Sáng</option>
+              <option value="WET_FLOOR">Đọng Nước Mưa Trơn Trượt</option>
+              <option value="SURFACE_TEAR">Rách Thảm Sân Thi Đấu</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Ảnh bằng chứng hiện trường (Chống lạm quyền):</label>
+            <div class="p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-slate-400 flex items-center space-x-2">
+              <i class="fa-solid fa-camera text-sky-400"></i>
+              <span>/uploads/camera_san3_20261016.jpg (Bắt buộc)</span>
+            </div>
+          </div>
+          <div class="p-3 bg-rose-950/30 border border-rose-900/50 rounded-xl text-[11px] text-rose-300">
+            Hệ thống sẽ khóa sân ngay lập tức trong 30 giây, gửi thông báo khẩn tới Quản lý và tự động cấp Voucher đền bù 50% cho khách bị ảnh hưởng.
+          </div>
+          <button @click="confirmEmergencyLock" class="w-full py-2.5 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-xs font-bold shadow">
+            Khóa Khẩn Cấp Sân Ngay Lập Tức
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const { createApp, ref, onMounted } = Vue;
+
+    createApp({
+      setup() {
+        const currentPortal = ref('customer');
+        const customerMode = ref('guest');
+        const showBookingModal = ref(false);
+        const showEmergencyModal = ref(false);
+        const selectedCourt = ref({});
+        const lookupCode = ref('');
+
+        const guestForm = ref({ name: 'Trần Văn Nam', phone: '0912988777' });
+        const memberForm = ref({ useVoucher: false });
+        const incidentForm = ref({ courtId: 3, type: 'BROKEN_NET' });
+
+        const state = ref({
+          courts: [], bookings: [], products: [], pos_orders: [],
+          incidents: [], audit_logs: [], member: {}, coach_class: {},
+          freelance_contract: {}, vouchers: []
+        });
+
+        const loadState = async () => {
+          try {
+            const res = await fetch('/api/state');
+            const data = await res.json();
+            if (data.status === 'success') {
+              state.value = data;
+            }
+          } catch (e) {
+            console.error('Error loading state:', e);
+          }
+        };
+
+        const formatVND = (num) => {
+          return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(num || 0);
+        };
+
+        const openBookingModal = (court) => {
+          selectedCourt.value = court;
+          showBookingModal.value = true;
+        };
+
+        const confirmGuestBooking = async () => {
+          const res = await fetch('/api/bookings/guest', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              guest_name: guestForm.value.name,
+              guest_phone: guestForm.value.phone,
+              court_id: selectedCourt.value.id
+            })
+          });
+          const d = await res.json();
+          alert(d.message);
+          showBookingModal.value = false;
+          loadState();
+        };
+
+        const confirmMemberBooking = async () => {
+          const res = await fetch('/api/bookings/member', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              court_id: selectedCourt.value.id,
+              use_voucher: memberForm.value.useVoucher
+            })
+          });
+          const d = await res.json();
+          alert(d.message);
+          showBookingModal.value = false;
+          loadState();
+        };
+
+        const doCheckin = async (bookingId) => {
+          const res = await fetch('/api/bookings/checkin', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ booking_id: bookingId })
+          });
+          const d = await res.json();
+          alert(d.message);
+          loadState();
+        };
+
+        const quickLockCourt = (courtId) => {
+          incidentForm.value.courtId = courtId;
+          showEmergencyModal.value = true;
+        };
+
+        const openEmergencyModal = () => {
+          showEmergencyModal.value = true;
+        };
+
+        const confirmEmergencyLock = async () => {
+          const res = await fetch('/api/incidents/emergency-lock', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              court_id: incidentForm.value.courtId,
+              incident_type: incidentForm.value.type
+            })
+          });
+          const d = await res.json();
+          alert(d.message);
+          showEmergencyModal.value = false;
+          loadState();
+        };
+
+        const resolveIncident = async (courtId) => {
+          const res = await fetch('/api/incidents/resolve', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ court_id: courtId })
+          });
+          const d = await res.json();
+          alert(d.message);
+          loadState();
+        };
+
+        const buyPOS = async (productId) => {
+          const res = await fetch('/api/pos/order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ product_id: productId, quantity: 1, payment_method: 'CASH' })
+          });
+          const d = await res.json();
+          alert(d.message);
+          loadState();
+        };
+
+        const markAttendance = async (studentName) => {
+          const res = await fetch('/api/coach/attendance', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ student_name: studentName, status: 'ATTENDED' })
+          });
+          const d = await res.json();
+          alert(d.message);
+          loadState();
+        };
+
+        const openWalkinModal = async () => {
+          const name = prompt("Nhập tên khách đến trực tiếp:", "Khách Chơi Lẻ");
+          if (!name) return;
+          const res = await fetch('/api/bookings/walkin', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ customer_name: name, court_id: 1, hours: 1 })
+          });
+          const d = await res.json();
+          alert(d.message);
+          loadState();
+        };
+
+        const doLookup = () => {
+          if (!lookupCode.value) {
+            alert("Vui lòng nhập mã đơn hoặc số điện thoại.");
+            return;
+          }
+          const found = state.value.bookings.find(b => b.booking_code.includes(lookupCode.value) || (b.guest_phone && b.guest_phone.includes(lookupCode.value)));
+          if (found) {
+            alert(`Tìm thấy đơn: ${found.booking_code}\nKhách: ${found.guest_name || found.member_name}\nSân: ${found.court_name}\nMã QR Check-in: ${found.qr_checkin_code}\nTrạng thái: ${found.booking_status}`);
+          } else {
+            alert("Không tìm thấy đơn đặt sân phù hợp với mã hoặc SĐT này.");
+          }
+        };
+
+        onMounted(() => {
+          loadState();
+          setInterval(loadState, 8000);
+        });
+
+        return {
+          currentPortal, customerMode, showBookingModal, showEmergencyModal,
+          selectedCourt, lookupCode, guestForm, memberForm, incidentForm,
+          state, formatVND, openBookingModal, confirmGuestBooking, confirmMemberBooking,
+          doCheckin, quickLockCourt, openEmergencyModal, confirmEmergencyLock,
+          resolveIncident, buyPOS, markAttendance, openWalkinModal, doLookup
+        };
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>

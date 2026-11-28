@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sân Pickleball 50B Nguyễn Du — Quản Lý & Đặt Sân</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Vue 3 -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#f0f9ff', 500: '#0284c7', 600: '#0369a1', 900: '#0c4a6e' },
+            pickle: { 500: '#10b981', 600: '#059669', dark: '#064e3b' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar for timeline */
+    .timeline-scroll::-webkit-scrollbar { height: 8px; }
+    .timeline-scroll::-webkit-scrollbar-track { background: #0f172a; }
+    .timeline-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans">
+  <div id="app" class="flex flex-col min-h-screen">
+
+    <!-- TOP HEADER -->
+    <header class="bg-slate-950 border-b border-slate-800 sticky top-0 z-50 shadow-xl">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+        <!-- Logo & Brand -->
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-sky-500 flex items-center justify-center text-white shadow-lg">
+            <i class="fa-solid fa-table-tennis-paddle-ball text-xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <h1 class="font-extrabold text-lg text-white tracking-wide">PICKLEBALL 50B NGUYỄN DU</h1>
+              <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Cơ sở Tân Bình</span>
+            </div>
+            <p class="text-xs text-slate-400">50B Nguyễn Du, Phường Bến Nghé, Quận 1, TP.HCM • Hotline: 028.3899.9999</p>
+          </div>
+        </div>
+
+        <!-- 5 PORTAL SWITCHER TABS -->
+        <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800">
+          <button @click="currentPortal = 'customer'" :class="currentPortal === 'customer' ? 'bg-sky-600 text-white shadow' : 'text-slate-400 hover:text-white'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+            <i class="fa-solid fa-user"></i>
+            <span>[A] Khách Hàng (/)</span>
+          </button>
+          <button @click="currentPortal = 'staff'" :class="currentPortal === 'staff' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-white'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+            <i class="fa-solid fa-headset"></i>
+            <span>[B] Vận Hành (/staff)</span>
+          </button>
+          <button @click="currentPortal = 'coach'" :class="currentPortal === 'coach' ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-white'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>[C] Huấn Luyện Viên (/coach)</span>
+          </button>
+          <button @click="currentPortal = 'manager'" :class="currentPortal === 'manager' ? 'bg-amber-600 text-white shadow' : 'text-slate-400 hover:text-white'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>[D] Quản Lý (/manager)</span>
+          </button>
+          <button @click="currentPortal = 'admin'" :class="currentPortal === 'admin' ? 'bg-rose-600 text-white shadow' : 'text-slate-400 hover:text-white'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>[E] Quản Trị (/admin)</span>
+          </button>
+        </div>
+
+        <!-- Active Persona Tag -->
+        <div class="hidden lg:flex items-center space-x-2 text-xs">
+          <span class="text-slate-400">Đang đăng nhập:</span>
+          <span v-if="currentPortal === 'customer'" class="px-2.5 py-1 rounded bg-sky-950 text-sky-300 border border-sky-800">
+            <i class="fa-solid fa-circle-check text-sky-400 mr-1"></i>{{ customerMode === 'guest' ? 'Khách Vãng Lai (Guest)' : 'Đặng Thành Viên (Gold)' }}
+          </span>
+          <span v-if="currentPortal === 'staff'" class="px-2.5 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+            <i class="fa-solid fa-user-tie text-emerald-400 mr-1"></i>Lê Văn Trực Ca (Staff POS)
+          </span>
+          <span v-if="currentPortal === 'coach'" class="px-2.5 py-1 rounded bg-purple-950 text-purple-300 border border-purple-800">
+            <i class="fa-solid fa-graduation-cap text-purple-400 mr-1"></i>{{ coachMode === 'inhouse' ? 'Coach Phạm (HLV Cơ Hữu Sân 4)' : 'Coach Hoàng (HLV Tự Do B2B)' }}
+          </span>
+          <span v-if="currentPortal === 'manager'" class="px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800">
+            <i class="fa-solid fa-briefcase text-amber-400 mr-1"></i>Trần Chủ Sân (Quản Lý)
+          </span>
+          <span v-if="currentPortal === 'admin'" class="px-2.5 py-1 rounded bg-rose-950 text-rose-300 border border-rose-800">
+            <i class="fa-solid fa-laptop-code text-rose-400 mr-1"></i>Nguyễn Quản Trị (Admin Kỹ Thuật)
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 space-y-6">
+
+      <!-- =================================================================== -->
+      <!-- PORTAL A: KHÁCH HÀNG (CUSTOMER PORTAL) -->
+      <!-- =================================================================== -->
+      <section v-if="currentPortal === 'customer'" class="space-y-6">
+        
+        <!-- CUSTOMER SUB-MENU BAR -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 shadow-lg">
+          <div class="flex flex-wrap items-center gap-1">
+            <button @click="customerTab = 'schedule'" :class="customerTab === 'schedule' ? 'bg-sky-600 text-white font-bold' : 'text-slate-400 hover:text-white'" class="px-3.5 py-2 rounded-xl text-xs transition flex items-center space-x-1.5">
+              <i class="fa-solid fa-calendar-days"></i>
+              <span>1. Lịch Biểu Tổng Quan</span>
+            </button>
+            <button @click="customerTab = 'booking'" :class="customerTab === 'booking' ? 'bg-sky-600 text-white font-bold' : 'text-slate-400 hover:text-white'" class="px-3.5 py-2 rounded-xl text-xs transition flex items-center space-x-1.5">
+              <i class="fa-solid fa-bolt"></i>
+              <span>2. Đặt Sân Tùy Chỉnh (30p/1h/1h30p)</span>
+            </button>
+            <button @click="customerTab = 'pricing'" :class="customerTab === 'pricing' ? 'bg-sky-600 text-white font-bold' : 'text-slate-400 hover:text-white'" class="px-3.5 py-2 rounded-xl text-xs transition flex items-center space-x-1.5">
+              <i class="fa-solid fa-tags"></i>
+              <span>3. Bảng Giá & Giờ Vàng</span>
+            </button>
+            <button @click="customerTab = 'coach'" :class="customerTab === 'coach' ? 'bg-sky-600 text-white font-bold' : 'text-slate-400 hover:text-white'" class="px-3.5 py-2 rounded-xl text-xs transition flex items-center space-x-1.5">
+              <i class="fa-solid fa-person-chalkboard"></i>
+              <span>4. Sân Riêng HLV (Sân 4)</span>
+            </button>
+            <button @click="customerTab = 'store'" :class="customerTab === 'store' ? 'bg-sky-600 text-white font-bold' : 'text-slate-400 hover:text-white'" class="px-3.5 py-2 rounded-xl text-xs transition flex items-center space-x-1.5">
+              <i class="fa-solid fa-bottle-water"></i>
+              <span>5. Nước Uống & Thuê Vợt</span>
+            </button>
+            <button @click="customerTab = 'lookup'" :class="customerTab === 'lookup' ? 'bg-sky-600 text-white font-bold' : 'text-slate-400 hover:text-white'" class="px-3.5 py-2 rounded-xl text-xs transition flex items-center space-x-1.5">
+              <i class="fa-solid fa-qrcode"></i>
+              <span>6. Tra Cứu Vé Check-in</span>
+            </button>
+          </div>
+
+          <!-- Guest vs Member Switcher -->
+          <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-700">
+            <button @click="customerMode = 'guest'" :class="customerMode === 'guest' ? 'bg-sky-600 text-white font-bold' : 'text-slate-400'" class="px-2.5 py-1 rounded-lg text-xs transition">
+              Khách Vãng Lai
+            </button>
+            <button @click="customerMode = 'member'" :class="customerMode === 'member' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400'" class="px-2.5 py-1 rounded-lg text-xs transition">
+              <i class="fa-solid fa-crown mr-1 text-amber-300"></i>Thành Viên VIP
+            </button>
+          </div>
+        </div>
+
+        <!-- MEMBER WALLET INFO BADGE -->
+        <div v-if="customerMode === 'member'" class="bg-gradient-to-r from-emerald-950/60 to-slate-900 border border-emerald-500/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-lg">
+              <i class="fa-solid fa-gem"></i>
+            </div>
+            <div>
+              <div class="font-bold text-white flex items-center space-x-2">
+                <span>{{ state.member.full_name }}</span>
+                <span class="px-2 py-0.5 text-[10px] bg-amber-500 text-slate-900 font-extrabold rounded-full">HẠNG {{ state.member.tier }} (-10%)</span>
+              </div>
+              <p class="text-xs text-slate-400">SĐT: {{ state.member.phone }} • Điểm tích lũy: <span class="text-amber-400 font-bold">{{ state.member.points_balance }} pts</span></p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-4">
+            <div class="text-right">
+              <div class="text-xs text-slate-400">Số dư ví nội bộ:</div>
+              <div class="text-lg font-black text-emerald-400">{{ formatVND(state.member.wallet_balance) }}</div>
+            </div>
+            <div v-if="state.vouchers.length" class="px-3 py-1.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-xs text-rose-300">
+              <i class="fa-solid fa-ticket mr-1"></i>Có 1 Voucher đền bù (-100.000đ)
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 1: LỊCH BIỂU TỔNG QUAN (MASTER SCHEDULE / TIMELINE MATRIX) -->
+        <div v-if="customerTab === 'schedule'" class="space-y-4">
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-xl">
+            <div class="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-slate-800 gap-3">
+              <div>
+                <h3 class="font-black text-base text-white flex items-center space-x-2">
+                  <i class="fa-solid fa-calendar-check text-sky-400"></i>
+                  <span>LỊCH BIỂU TỔNG QUAN 4 SÂN PICKLEBALL 50B NGUYỄN DU</span>
+                </h3>
+                <p class="text-xs text-slate-400 mt-1">Xem trạng thái từng khung giờ 30 phút. Bấm vào ô xanh để đặt sân ngay tại khung giờ đó!</p>
+              </div>
+
+              <!-- Legend & Date Filter -->
+              <div class="flex flex-wrap items-center gap-3 text-xs">
+                <div class="flex items-center space-x-1.5"><span class="w-3 h-3 rounded bg-emerald-500/30 border border-emerald-500"></span><span class="text-slate-300">Trống</span></div>
+                <div class="flex items-center space-x-1.5"><span class="w-3 h-3 rounded bg-rose-500/40 border border-rose-500"></span><span class="text-slate-300">Đã đặt</span></div>
+                <div class="flex items-center space-x-1.5"><span class="w-3 h-3 rounded bg-purple-500/40 border border-purple-500"></span><span class="text-slate-300">Sân HLV</span></div>
+                <div class="flex items-center space-x-1.5"><span class="w-3 h-3 rounded bg-slate-700 border border-slate-600"></span><span class="text-slate-400">Khóa sự cố</span></div>
+                <input v-model="selectedDate" @change="fetchSchedule" type="date" class="bg-slate-900 border border-slate-700 text-white rounded-lg px-2.5 py-1 text-xs">
+              </div>
+            </div>
+
+            <!-- TIMELINE GRID TABLE -->
+            <div class="overflow-x-auto timeline-scroll mt-4 max-h-[580px]">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="sticky top-0 bg-slate-950 z-20 border-b border-slate-800">
+                  <tr>
+                    <th class="p-2.5 w-20 text-slate-400 font-bold border-r border-slate-800 bg-slate-950">Khung Giờ</th>
+                    <th v-for="c in scheduleData.courts" :key="c.id" class="p-2.5 text-center font-bold border-r border-slate-800 last:border-r-0">
+                      <div class="text-white">{{ c.name }}</div>
+                      <div class="text-[10px] font-normal" :class="c.id === 4 ? 'text-purple-400 font-semibold' : 'text-slate-400'">
+                        {{ c.id === 4 ? '★ Sân Dành Riêng HLV' : (c.court_type === 'INDOOR' ? 'Trong nhà VIP' : 'Ngoài trời') }}
+                      </div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60 font-mono">
+                  <tr v-for="t in scheduleData.time_slots" :key="t" class="hover:bg-slate-900/30">
+                    <!-- Time Column -->
+                    <td class="p-2 font-bold text-slate-400 bg-slate-950/80 border-r border-slate-800 whitespace-nowrap">
+                      {{ t }}
+                    </td>
+                    <!-- Court Columns -->
+                    <td v-for="c in scheduleData.courts" :key="c.id" class="p-1 border-r border-slate-800/80 last:border-r-0 text-center">
+                      <!-- Slot Content -->
+                      <div v-if="getSlot(c.id, t).status === 'AVAILABLE'" 
+                           @click="selectSlotFromGrid(c, t)"
+                           class="py-1.5 px-2 rounded-lg bg-emerald-950/30 hover:bg-emerald-600/40 border border-emerald-500/20 text-emerald-300 font-sans cursor-pointer transition flex items-center justify-center space-x-1 text-[11px]">
+                        <i class="fa-regular fa-calendar-plus text-emerald-400 text-[10px]"></i>
+                        <span>Trống</span>
+                      </div>
+
+                      <div v-else-if="getSlot(c.id, t).status === 'BOOKED'" 
+                           class="py-1.5 px-2 rounded-lg bg-rose-950/40 border border-rose-800/50 text-rose-300 font-sans text-[11px] truncate"
+                           :title="getSlot(c.id, t).info?.name">
+                        <i class="fa-solid fa-user-lock mr-1 text-[10px]"></i>
+                        <span>{{ getSlot(c.id, t).info?.name || 'Đã Đặt' }}</span>
+                      </div>
+
+                      <div v-else-if="getSlot(c.id, t).status === 'COACH_RESERVED'" 
+                           class="py-1.5 px-2 rounded-lg bg-purple-950/50 border border-purple-700/60 text-purple-200 font-sans text-[11px] font-bold truncate">
+                        <i class="fa-solid fa-graduation-cap mr-1 text-purple-400 text-[10px]"></i>
+                        <span>{{ getSlot(c.id, t).info?.name || 'Lịch Tập HLV' }}</span>
+                      </div>
+
+                      <div v-else class="py-1.5 px-2 rounded-lg bg-slate-800/60 border border-slate-700 text-slate-500 font-sans text-[11px] italic">
+                        Khóa sự cố
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: ĐẶT SÂN TÙY CHỈNH (CUSTOM DURATION 30P, 1H, 1H30P, 2H...) -->
+        <div v-if="customerTab === 'booking'" class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Form Đặt Sân Custom -->
+            <div class="lg:col-span-2 bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+              <div class="border-b border-slate-800 pb-3 flex justify-between items-center">
+                <div>
+                  <h3 class="font-extrabold text-base text-white flex items-center space-x-2">
+                    <i class="fa-solid fa-sliders text-sky-400"></i>
+                    <span>ĐẶT SÂN TÙY CHỈNH THỜI GIAN (30P / 1H / 1H30P / 2H)</span>
+                  </h3>
+                  <p class="text-xs text-slate-400 mt-0.5">Chọn giờ bắt đầu và thời lượng linh hoạt chia hết cho 30 phút.</p>
+                </div>
+                <span class="px-2 py-0.5 rounded text-xs font-bold" :class="customerMode === 'guest' ? 'bg-sky-500/20 text-sky-400 border border-sky-500/30' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'">
+                  {{ customerMode === 'guest' ? 'Khách Vãng Lai' : 'Thành Viên VIP' }}
+                </span>
+              </div>
+
+              <!-- Court Selection -->
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-2">1. Chọn Sân:</label>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div v-for="c in state.courts.filter(c => c.id !== 4)" :key="c.id" 
+                       @click="customForm.court_id = c.id"
+                       :class="customForm.court_id === c.id ? 'border-sky-500 bg-sky-950/40 text-white' : 'border-slate-800 bg-slate-900 text-slate-300'"
+                       class="border rounded-xl p-3 cursor-pointer transition hover:border-slate-700">
+                    <div class="flex justify-between items-center text-xs font-bold">
+                      <span>{{ c.name }}</span>
+                      <span v-if="customForm.court_id === c.id" class="text-sky-400"><i class="fa-solid fa-circle-check"></i></span>
+                    </div>
+                    <div class="text-[11px] text-slate-400 mt-1">{{ c.court_type === 'INDOOR' ? 'Thảm trong nhà' : 'Ngoài trời mái che' }}</div>
+                    <div class="text-[11px] text-emerald-400 font-semibold mt-1">Chuẩn: {{ formatVND(c.hourly_rate_standard) }}/h</div>
+                  </div>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1 italic">* Sân 4 được dành riêng cho đào tạo HLV, vui lòng liên hệ quầy nếu muốn đăng ký lớp học.</p>
+              </div>
+
+              <!-- Time & Duration Selection -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1.5">2. Ngày Chơi:</label>
+                  <input v-model="customForm.booking_date" type="date" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1.5">3. Giờ Bắt Đầu:</label>
+                  <select v-model="customForm.start_time" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white">
+                    <option v-for="t in availableStartTimes" :key="t" :value="t">{{ t }}</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1.5">4. Thời Lượng Chơi:</label>
+                  <select v-model="customForm.duration_minutes" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white">
+                    <option :value="30">30 phút (0.5 giờ)</option>
+                    <option :value="60">60 phút (1.0 giờ)</option>
+                    <option :value="90">90 phút (1.5 giờ) ★ Phổ biến</option>
+                    <option :value="120">120 phút (2.0 giờ) ★ Trận đôi</option>
+                    <option :value="150">150 phút (2.5 giờ)</option>
+                    <option :value="180">180 phút (3.0 giờ)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Customer Details (Guest vs Member) -->
+              <div v-if="customerMode === 'guest'" class="p-4 bg-slate-900/80 border border-slate-800 rounded-xl space-y-3">
+                <div class="text-xs font-bold text-sky-400 flex items-center space-x-1.5">
+                  <i class="fa-solid fa-user-tag"></i>
+                  <span>Thông tin nhận vé QR (Không cần mật khẩu):</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <input v-model="customForm.guest_name" type="text" placeholder="Họ và tên của bạn..." class="bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white">
+                  <input v-model="customForm.guest_phone" type="text" placeholder="Số điện thoại nhận vé QR..." class="bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white">
+                </div>
+              </div>
+
+              <div v-else class="p-4 bg-emerald-950/30 border border-emerald-800/40 rounded-xl flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-bold text-emerald-300">Tài khoản: Đặng Thành Viên (Gold)</div>
+                  <div class="text-[11px] text-slate-400">Tự động chiết khấu 10% hạng thẻ vào tổng hóa đơn.</div>
+                </div>
+                <label class="flex items-center space-x-2 text-xs text-slate-300 cursor-pointer">
+                  <input v-model="customForm.use_voucher" type="checkbox" class="w-4 h-4 text-emerald-500 rounded">
+                  <span>Dùng Voucher đền bù (-100k)</span>
+                </label>
+              </div>
+
+              <!-- Submit button -->
+              <div class="pt-2">
+                <button @click="submitCustomBooking" class="w-full py-3 bg-gradient-to-r from-sky-600 via-emerald-600 to-sky-600 hover:from-sky-500 hover:to-emerald-500 text-white rounded-xl text-xs font-bold shadow-lg transition flex items-center justify-center space-x-2">
+                  <i class="fa-solid fa-credit-card"></i>
+                  <span>Xác Nhận Đặt Sân & Thanh Toán ({{ customForm.duration_minutes }} phút: {{ customForm.start_time }} - {{ calculatedEndTime }})</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Price Breakdown Summary Box -->
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-sm text-white mb-3 pb-2 border-b border-slate-800 flex items-center space-x-2">
+                  <i class="fa-solid fa-receipt text-emerald-400"></i>
+                  <span>Chi Tiết Giá Dự Tính</span>
+                </h4>
+                <div class="space-y-3 text-xs">
+                  <div class="flex justify-between text-slate-400">
+                    <span>Sân đã chọn:</span>
+                    <span class="font-bold text-white">{{ getCourtName(customForm.court_id) }}</span>
+                  </div>
+                  <div class="flex justify-between text-slate-400">
+                    <span>Thời gian chơi:</span>
+                    <span class="font-mono text-sky-400 font-bold">{{ customForm.start_time }} - {{ calculatedEndTime }} ({{ customForm.duration_minutes }}p)</span>
+                  </div>
+                  <div class="flex justify-between text-slate-400">
+                    <span>Đơn giá cơ bản:</span>
+                    <span>{{ isPeakHour(customForm.start_time) ? '200.000đ/h (Giờ Vàng)' : '120.000đ - 150.000đ/h' }}</span>
+                  </div>
+                  <div class="pt-2 border-t border-slate-800 flex justify-between font-bold text-slate-300">
+                    <span>Tổng tiền sân:</span>
+                    <span>{{ formatVND(estimatedAmount) }}</span>
+                  </div>
+                  <div v-if="customerMode === 'member'" class="flex justify-between text-emerald-400 font-medium">
+                    <span>Ưu đãi Gold (-10%):</span>
+                    <span>-{{ formatVND(estimatedAmount * 0.1) }}</span>
+                  </div>
+                  <div v-if="customerMode === 'member' && customForm.use_voucher" class="flex justify-between text-rose-400 font-medium">
+                    <span>Voucher sự cố:</span>
+                    <span>-100.000 VND</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-slate-800">
+                <div class="text-xs text-slate-400 mb-1">Cần thanh toán:</div>
+                <div class="text-2xl font-black text-emerald-400">{{ formatVND(estimatedFinalAmount) }}</div>
+                <div class="mt-2 text-[11px] text-slate-500">
+                  {{ customerMode === 'guest' ? 'Thanh toán tức thời qua VietQR Pro / MoMo.' : 'Trừ trực tiếp từ Số dư ví nội bộ.' }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: BẢNG GIÁ & KHUNG GIỜ VÀNG -->
+        <div v-if="customerTab === 'pricing'" class="bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+          <div class="border-b border-slate-800 pb-3">
+            <h3 class="font-bold text-base text-white flex items-center space-x-2">
+              <i class="fa-solid fa-tags text-sky-400"></i>
+              <span>BẢNG GIÁ THEO KHUNG GIỜ — SÂN PICKLEBALL 50B NGUYỄN DU</span>
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">Áp dụng linh hoạt cho các block 30 phút, 1 giờ, 1 giờ 30 phút.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="text-xs font-bold text-sky-400 uppercase">Khung Giờ Thường</div>
+              <div class="text-lg font-black text-white mt-1">120.000đ - 150.000đ / giờ</div>
+              <p class="text-xs text-slate-400 mt-2">Áp dụng từ 06:00 đến 17:00 (Thứ 2 đến Chủ Nhật). Thích hợp tập luyện sáng và đầu giờ chiều.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-950/30 border border-amber-800/40">
+              <div class="text-xs font-bold text-amber-400 uppercase">Khung Giờ Vàng (Cao Điểm)</div>
+              <div class="text-lg font-black text-amber-300 mt-1">200.000đ / giờ (100k/30p)</div>
+              <p class="text-xs text-slate-400 mt-2">Áp dụng từ 17:00 đến 21:00 hàng ngày. Giờ thi đấu giao hữu đông nhất, khuyến khích đặt trước.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="text-xs font-bold text-emerald-400 uppercase">Khung Giờ Đêm (Ưu Đãi)</div>
+              <div class="text-lg font-black text-white mt-1">100.000đ / giờ (50k/30p)</div>
+              <p class="text-xs text-slate-400 mt-2">Áp dụng từ 21:00 đến 23:00. Tiết kiệm chi phí cho các cơ thủ thích chơi khuya.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: SÂN DÀNH RIÊNG HUẤN LUYỆN VIÊN (COACH COURT 4) -->
+        <div v-if="customerTab === 'coach'" class="bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+          <div class="border-b border-slate-800 pb-3 flex justify-between items-center">
+            <div>
+              <h3 class="font-extrabold text-base text-purple-300 flex items-center space-x-2">
+                <i class="fa-solid fa-person-chalkboard text-purple-400"></i>
+                <span>SÂN 4: SÂN DÀNH RIÊNG HUẤN LUYỆN VIÊN & ĐÀO TẠO KỸ THUẬT</span>
+              </h3>
+              <p class="text-xs text-slate-400 mt-1">Được trang bị máy bắn bóng tự động, lưới phụ và khu tập luyện cá nhân hóa.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-purple-900/40 text-purple-300 border border-purple-700 text-xs font-bold">Sân Chuyên Biệt</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- HLV Cơ Hữu (In-house) -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+              <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center text-xl font-bold">
+                  <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-white text-sm">HLV Phạm Huấn Luyện (In-house Coach)</div>
+                  <div class="text-xs text-purple-400">HLV Cơ hữu thuộc biên chế sân 50B Nguyễn Du</div>
+                </div>
+              </div>
+              <div class="p-3 bg-purple-950/20 border border-purple-800/30 rounded-lg text-xs space-y-1.5 text-slate-300">
+                <div>• <b>Lớp phụ trách:</b> Khóa Nhập Môn Pickleball K12 (Tối Thứ 3-5-7).</div>
+                <div>• <b>Khung giờ cố định trên Sân 4:</b> 18:00 - 19:30.</div>
+                <div>• <b>Lịch trình sân:</b> Sân tự động khóa khung giờ này, khách ngoài không thể đặt.</div>
+              </div>
+            </div>
+
+            <!-- HLV Tự Do (Freelance B2B) -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+              <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center text-xl font-bold">
+                  <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-white text-sm">HLV Hoàng Coach Ngoài (B2B Partner)</div>
+                  <div class="text-xs text-emerald-400">Đối tác thuê sân định kỳ theo hợp đồng tháng</div>
+                </div>
+              </div>
+              <div class="p-3 bg-emerald-950/20 border border-emerald-800/30 rounded-lg text-xs space-y-1.5 text-slate-300">
+                <div>• <b>Hình thức:</b> Thuê slot đào tạo học viên riêng (Tối Thứ 2-4-6).</div>
+                <div>• <b>Khung giờ cố định trên Sân 4:</b> 19:30 - 21:00.</div>
+                <div>• <b>Quy chế hủy:</b> Báo trước ít nhất 24 giờ qua app để nhận lại tiền cọc vào ví tín dụng.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: NƯỚC UỐNG & THUÊ VỢT -->
+        <div v-if="customerTab === 'store'" class="bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+          <div class="border-b border-slate-800 pb-3">
+            <h3 class="font-bold text-base text-white flex items-center space-x-2">
+              <i class="fa-solid fa-store text-sky-400"></i>
+              <span>CỬA HÀNG TIỆN ÍCH & THUÊ THIẾT BỊ TẠI SÂN</span>
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">Phục vụ trực tiếp tại quầy lễ tân sân 50B Nguyễn Du.</p>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+            <div v-for="p in state.products" :key="p.id" class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-center flex flex-col justify-between">
+              <div>
+                <div class="w-10 h-10 mx-auto rounded-lg bg-slate-800 flex items-center justify-center text-sky-400 mb-2">
+                  <i :class="p.category === 'DRINK' ? 'fa-solid fa-bottle-water' : 'fa-solid fa-table-tennis-paddle-ball'"></i>
+                </div>
+                <div class="text-xs font-bold text-white">{{ p.name }}</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">Tồn: {{ p.stock_quantity }}</div>
+              </div>
+              <div class="mt-3 pt-2 border-t border-slate-800 font-bold text-emerald-400 text-xs">
+                {{ formatVND(p.sale_price) }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: TRA CỨU ĐƠN & VÉ CHECK-IN -->
+        <div v-if="customerTab === 'lookup'" class="bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+          <div class="border-b border-slate-800 pb-3">
+            <h3 class="font-bold text-base text-white flex items-center space-x-2">
+              <i class="fa-solid fa-qrcode text-sky-400"></i>
+              <span>TRA CỨU VÉ CHECK-IN VÀO SÂN (DÀNH CHO KHÁCH VÃNG LAI)</span>
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">Nhập mã đơn đặt (PKB-xxx) hoặc Số điện thoại để mở mã QR check-in.</p>
+          </div>
+          <div class="flex flex-col md:flex-row gap-3 max-w-xl">
+            <input v-model="lookupCode" type="text" placeholder="Nhập mã đơn hoặc Số điện thoại..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white">
+            <button @click="doLookup" class="px-5 py-2.5 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-bold">
+              Tra Cứu Vé
+            </button>
+          </div>
+
+          <!-- Lookup Result Card -->
+          <div v-if="lookupResult" class="p-4 bg-slate-900 border border-sky-500/40 rounded-xl max-w-md space-y-2 text-xs">
+            <div class="flex justify-between items-center text-sky-400 font-bold border-b border-slate-800 pb-2">
+              <span>{{ lookupResult.booking_code }}</span>
+              <span class="text-emerald-400 font-normal">Hợp lệ</span>
+            </div>
+            <div>Khách hàng: <b>{{ lookupResult.guest_name || lookupResult.member_name }}</b></div>
+            <div>Sân: <b>{{ lookupResult.court_name }}</b> ({{ lookupResult.start_time.substring(0,5) }} - {{ lookupResult.end_time.substring(0,5) }})</div>
+            <div class="pt-2 text-center">
+              <div class="font-mono text-xs text-slate-400">Mã QR Check-in: {{ lookupResult.qr_checkin_code }}</div>
+              <div class="w-32 h-32 mx-auto mt-2 bg-white p-2 rounded-lg flex items-center justify-center text-slate-900 font-mono text-[10px] text-center border">
+                [QR CODE CHECK-IN]
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- PORTAL B: VẬN HÀNH CA (STAFF PORTAL - /staff) -->
+      <!-- =================================================================== -->
+      <section v-if="currentPortal === 'staff'" class="space-y-6">
+        <!-- Top bar -->
+        <div class="bg-gradient-to-r from-emerald-950 to-slate-900 border border-emerald-800/60 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center space-x-2 mb-1">
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">CỔNG B · VẬN HÀNH CA TRỰC</span>
+              <span class="text-xs text-slate-400">• Ca 14:00 - 22:00</span>
+            </div>
+            <h2 class="text-xl font-black text-white">Bàn Làm Việc Nhân Viên: Lê Văn Trực Ca</h2>
+            <p class="text-xs text-slate-300">Quản lý Live Matrix, máy POS bán hàng theo giỏ đơn, đặt hộ walk-in, <b>Khóa khẩn cấp sự cố sân</b>.</p>
+          </div>
+          <!-- Quick action buttons -->
+          <div class="flex flex-wrap gap-2">
+            <button @click="openWalkinModal" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center space-x-1.5 shadow">
+              <i class="fa-solid fa-plus-circle"></i>
+              <span>Đặt Hộ Khách Walk-in</span>
+            </button>
+            <button @click="openEmergencyModal" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center space-x-1.5 shadow animate-pulse">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>Báo Sự Cố & Khóa Sân</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Left 2 Cols: Live Court Status & Today's Bookings -->
+          <div class="lg:col-span-2 space-y-6">
+            <!-- 4 Sân Trạng Thái Hiện Tại -->
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-xl">
+              <h3 class="text-sm font-bold text-white mb-3 flex items-center justify-between">
+                <span><i class="fa-solid fa-chalkboard text-emerald-400 mr-2"></i>TRẠNG THÁI 4 SÂN HIỆN TẠI</span>
+                <span class="text-xs text-slate-400">Tự động làm mới</span>
+              </h3>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div v-for="court in state.courts" :key="court.id"
+                     :class="court.status === 'EMERGENCY_LOCKED' ? 'border-rose-500 bg-rose-950/40 text-rose-200' : 'border-slate-800 bg-slate-900 text-white'"
+                     class="border rounded-xl p-3 text-center relative">
+                  <div class="text-xs font-bold truncate">{{ court.name }}</div>
+                  <div class="mt-2 font-black text-sm">
+                    <span v-if="court.status === 'EMERGENCY_LOCKED'" class="text-rose-400">KHÓA SỰ CỐ</span>
+                    <span v-else class="text-emerald-400">SẴN SÀNG</span>
+                  </div>
+                  <div class="mt-2">
+                    <button v-if="court.status === 'ACTIVE'" @click="quickLockCourt(court.id)" class="text-[11px] px-2 py-1 bg-rose-900/60 hover:bg-rose-800 text-rose-300 rounded font-bold">
+                      Khóa sự cố
+                    </button>
+                    <span v-else class="text-[10px] text-rose-400 italic">Đã báo quản lý</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Booking List & Check-in QR Table -->
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-xl">
+              <h3 class="text-sm font-bold text-white mb-3 flex items-center justify-between">
+                <span><i class="fa-solid fa-list-check text-sky-400 mr-2"></i>DANH SÁCH ĐƠN ĐẶT SÂN & CHECK-IN ĐÓN KHÁCH</span>
+                <span class="text-xs text-slate-400">{{ state.bookings.length }} đơn</span>
+              </h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="text-slate-400 border-b border-slate-800 pb-2">
+                    <tr>
+                      <th class="py-2">Mã Đơn</th>
+                      <th>Khách Hàng</th>
+                      <th>Sân & Giờ</th>
+                      <th>Loại</th>
+                      <th>Thanh Toán</th>
+                      <th class="text-right">Hành Động</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/60">
+                    <tr v-for="b in state.bookings" :key="b.id" class="hover:bg-slate-900/40">
+                      <td class="py-2.5 font-mono text-sky-400 font-bold">{{ b.booking_code }}</td>
+                      <td>
+                        <div class="font-semibold text-white">{{ b.user_id ? b.member_name : b.guest_name }}</div>
+                        <div class="text-[10px] text-slate-400">{{ b.guest_phone || 'Hội viên' }}</div>
+                      </td>
+                      <td>
+                        <div class="font-medium text-slate-200">{{ b.court_name }}</div>
+                        <div class="text-[10px] text-slate-400">{{ b.start_time.substring(0,5) }} - {{ b.end_time.substring(0,5) }}</div>
+                      </td>
+                      <td>
+                        <span :class="b.booking_type.includes('GUEST') ? 'bg-amber-950 text-amber-300 border-amber-800' : (b.booking_type.includes('COACH') ? 'bg-purple-950 text-purple-300 border-purple-800' : 'bg-sky-950 text-sky-300 border-sky-800')"
+                              class="px-1.5 py-0.5 rounded text-[10px] font-bold border">
+                          {{ b.booking_type.replace('ONLINE_', '').replace('OFFLINE_', '') }}
+                        </span>
+                      </td>
+                      <td>
+                        <span class="text-emerald-400 font-bold">{{ formatVND(b.final_amount) }}</span>
+                      </td>
+                      <td class="text-right">
+                        <button v-if="!b.check_in_at" @click="doCheckin(b.id)" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-[11px] font-bold">
+                          <i class="fa-solid fa-qrcode mr-1"></i>Check-in
+                        </button>
+                        <span v-else class="text-xs text-slate-400 font-medium">
+                          <i class="fa-solid fa-check-double text-emerald-400 mr-1"></i>Đã vào sân
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Col: POS ORDER BUILDER (CART-BASED RETAIL) -->
+          <div class="space-y-6">
+            <!-- MÁY POS LÊN ĐƠN THEO GIỎ HÀNG -->
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+              <div class="border-b border-slate-800 pb-2 flex justify-between items-center">
+                <h3 class="text-sm font-bold text-white flex items-center space-x-2">
+                  <i class="fa-solid fa-cart-shopping text-emerald-400"></i>
+                  <span>MÁY POS LÊN ĐƠN BÁN HÀNG</span>
+                </h3>
+                <span class="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded font-bold">Lên Theo Đơn</span>
+              </div>
+
+              <!-- Product Quick Selector Grid -->
+              <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                <div v-for="p in state.products" :key="p.id" 
+                     @click="addToCart(p)"
+                     class="flex justify-between items-center p-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 cursor-pointer transition">
+                  <div>
+                    <div class="text-xs font-bold text-white">{{ p.name }}</div>
+                    <div class="text-[10px] text-slate-400">{{ formatVND(p.sale_price) }} • Tồn: {{ p.stock_quantity }}</div>
+                  </div>
+                  <button class="px-2 py-1 bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white rounded text-xs font-bold transition">
+                    + Thêm
+                  </button>
+                </div>
+              </div>
+
+              <!-- Cart Box (Current Order) -->
+              <div class="p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-2">
+                <div class="text-xs font-bold text-slate-300 flex justify-between items-center">
+                  <span>GIỎ HÀNG HIỆN TẠI ({{ posCart.length }} món):</span>
+                  <button v-if="posCart.length" @click="posCart = []" class="text-[10px] text-rose-400 hover:underline">Xóa hết</button>
+                </div>
+
+                <div v-if="!posCart.length" class="text-center py-4 text-xs text-slate-500 italic">
+                  Chưa có món nào. Bấm vào sản phẩm phía trên để thêm vào giỏ!
+                </div>
+
+                <div v-else class="space-y-1.5 max-h-40 overflow-y-auto">
+                  <div v-for="(item, idx) in posCart" :key="idx" class="flex justify-between items-center text-xs p-1.5 rounded bg-slate-950 border border-slate-800">
+                    <div class="truncate max-w-[120px] font-medium text-white">{{ item.name }}</div>
+                    <div class="flex items-center space-x-1.5">
+                      <button @click="changeQty(idx, -1)" class="w-5 h-5 bg-slate-800 hover:bg-slate-700 rounded text-slate-300">-</button>
+                      <span class="w-4 text-center font-bold">{{ item.quantity }}</span>
+                      <button @click="changeQty(idx, 1)" class="w-5 h-5 bg-slate-800 hover:bg-slate-700 rounded text-slate-300">+</button>
+                    </div>
+                    <div class="font-bold text-emerald-400 w-16 text-right">{{ formatVND(item.sale_price * item.quantity) }}</div>
+                  </div>
+                </div>
+
+                <!-- Order Total & Checkout -->
+                <div v-if="posCart.length" class="pt-2 border-t border-slate-800 space-y-2">
+                  <div class="flex justify-between items-center">
+                    <span class="text-xs text-slate-400">Phương thức:</span>
+                    <select v-model="posPaymentMethod" class="bg-slate-950 border border-slate-700 text-xs text-white rounded p-1">
+                      <option value="CASH">Tiền Mặt</option>
+                      <option value="VIETQR">Chuyển Khoản VietQR</option>
+                      <option value="WALLET">Trừ Ví Hội Viên</option>
+                    </select>
+                  </div>
+                  <div class="flex justify-between text-sm font-black text-white pt-1">
+                    <span>Tổng Tiền Đơn:</span>
+                    <span class="text-emerald-400">{{ formatVND(posCartTotal) }}</span>
+                  </div>
+                  <button @click="checkoutPOS" class="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow transition flex items-center justify-center space-x-1.5">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Xuất Hóa Đơn & Thu Tiền</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Recent POS Orders -->
+              <div class="pt-2 border-t border-slate-800">
+                <div class="text-[11px] font-bold text-slate-400 mb-1.5">Hóa Đơn POS Vừa Bán:</div>
+                <div class="space-y-1.5 max-h-36 overflow-y-auto text-[11px]">
+                  <div v-for="ord in state.pos_orders" :key="ord.id" class="p-2 rounded bg-slate-900 border border-slate-800 flex justify-between items-center">
+                    <div>
+                      <div class="font-bold text-white">Đơn #{{ ord.id }} ({{ ord.payment_method }})</div>
+                      <div class="text-[10px] text-slate-400 truncate max-w-[160px]">
+                        {{ ord.items?.map(it=>it.quantity + 'x ' + it.product_name).join(', ') || 'Đồ uống' }}
+                      </div>
+                    </div>
+                    <span class="font-bold text-emerald-400">{{ formatVND(ord.total_amount) }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- PORTAL C: HUẤN LUYỆN VIÊN (COACH PORTAL - /coach) -->
+      <!-- =================================================================== -->
+      <section v-if="currentPortal === 'coach'" class="space-y-6">
+        <!-- Top Banner -->
+        <div class="bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 border border-purple-800/60 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
+          <div class="flex items-center space-x-4">
+            <div class="w-14 h-14 rounded-2xl bg-purple-600/30 border border-purple-500/50 flex items-center justify-center text-purple-300 text-2xl shadow-inner">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+              <div class="flex items-center space-x-2 mb-1">
+                <span class="px-2 py-0.5 rounded text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">CỔNG C · HUẤN LUYỆN VIÊN CHUYÊN NGHIỆP</span>
+                <span class="text-xs text-purple-400 font-semibold">• Sân Phụ Trách: SÂN 4 (COACH_DEDICATED)</span>
+              </div>
+              <h2 class="text-xl font-black text-white">
+                {{ coachMode === 'inhouse' ? 'Coach Phạm Tuấn Kiệt (HLV Cơ Hữu Nội Bộ)' : 'Coach Hoàng Minh (HLV Tự Do Hợp Đồng B2B)' }}
+              </h2>
+              <p class="text-xs text-slate-300">Chứng chỉ PTR Professional Level 2 • DUPR Rating 5.2 • Điều phối giáo trình đào tạo và xác nhận giờ công.</p>
+            </div>
+          </div>
+
+          <!-- Coach Persona Switcher -->
+          <div class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-purple-800/50">
+            <button @click="coachMode = 'inhouse'" :class="coachMode === 'inhouse' ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-white'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+              <i class="fa-solid fa-id-badge"></i>
+              <span>HLV Cơ Hữu (Lớp K12)</span>
+            </button>
+            <button @click="coachMode = 'freelance'" :class="coachMode === 'freelance' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-white'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+              <i class="fa-solid fa-handshake"></i>
+              <span>HLV Tự Do (HĐ B2B)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI & Stats Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs text-slate-400 font-medium">Sân Đào Tạo Riêng</div>
+            <div class="text-xl font-extrabold text-purple-400 mt-1 flex items-center space-x-2">
+              <span>SÂN 4</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">DEDICATED</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-1">Khóa lịch riêng, cấm khách lẻ đặt</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs text-slate-400 font-medium">Giờ Đứng Lớp Tháng Này</div>
+            <div class="text-xl font-extrabold text-emerald-400 mt-1">{{ coachTotalHours }} Giờ</div>
+            <div class="text-[11px] text-emerald-500 mt-1">Đạt 88% chỉ tiêu đào tạo</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs text-slate-400 font-medium">Thù Lao Tích Lũy</div>
+            <div class="text-xl font-extrabold text-amber-400 mt-1">{{ formatVND(coachTotalIncome) }}</div>
+            <div class="text-[11px] text-slate-500 mt-1">150.000đ / giờ đứng lớp</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs text-slate-400 font-medium">Đánh Giá Học Viên</div>
+            <div class="text-xl font-extrabold text-sky-400 mt-1">4.95 / 5.0 ★</div>
+            <div class="text-[11px] text-slate-500 mt-1">128 học viên đánh giá xuất sắc</div>
+          </div>
+        </div>
+
+        <!-- VIEW 1: HLV CƠ HỮU (IN-HOUSE COACH) -->
+        <div v-if="coachMode === 'inhouse'" class="space-y-6">
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-base font-bold text-white flex items-center space-x-2">
+                  <i class="fa-solid fa-calendar-day text-purple-400"></i>
+                  <span>Lịch Đào Tạo Hôm Nay Trên Sân 4 (Cơ sở 50B Nguyễn Du)</span>
+                </h3>
+                <p class="text-xs text-slate-400 mt-0.5">Huấn luyện viên phụ trách chuyên môn lớp học, xác nhận kết thúc ca dạy để ghi nhận thù lao.</p>
+              </div>
+              <span class="px-3 py-1 text-xs rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-semibold">
+                {{ state.coach_schedules ? state.coach_schedules.length : 2 }} Ca giảng dạy
+              </span>
+            </div>
+
+            <!-- Session Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Session 1 -->
+              <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                      07:00 - 09:00 (ĐÃ KẾT THÚC)
+                    </span>
+                    <span class="text-xs font-bold text-slate-400"><i class="fa-solid fa-location-dot text-purple-400 mr-1"></i>SÂN 4</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-white">Lớp Pickleball Cơ Bản K12 (Sáng T2-T4-T6)</h4>
+                  <p class="text-xs text-slate-400 mt-1"><b>Giáo trình:</b> Kỹ thuật Dinking căn bản, Third Shot Drop, Footwork kiểm soát Non-Volley Zone (Kitchen).</p>
+                  <div class="mt-3 flex items-center space-x-4 text-xs text-slate-400">
+                    <span><i class="fa-solid fa-users text-sky-400 mr-1"></i>Sĩ số: 6 học viên</span>
+                    <span><i class="fa-solid fa-clock text-amber-400 mr-1"></i>Thời lượng: 2.0 giờ</span>
+                  </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+                  <span class="text-xs text-emerald-400 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>Đã ghi nhận +300.000đ</span>
+                  <button disabled class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-500 cursor-not-allowed">
+                    Đã Hoàn Thành
+                  </button>
+                </div>
+              </div>
+
+              <!-- Session 2 -->
+              <div class="bg-slate-900 border border-purple-800/50 rounded-xl p-4 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-purple-500/10 rounded-full blur-xl pointer-events-none"></div>
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30 animate-pulse">
+                      18:00 - 20:00 (CA HIỆN TẠI)
+                    </span>
+                    <span class="text-xs font-bold text-slate-400"><i class="fa-solid fa-location-dot text-purple-400 mr-1"></i>SÂN 4</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-white">Lớp Pickleball Nâng Cao K14 (Tối T3-T5-T7)</h4>
+                  <p class="text-xs text-slate-400 mt-1"><b>Giáo trình:</b> Chiến thuật Đánh đôi tấn công, Reset bóng bổng từ cuối sân, Kỹ thuật Smash ghi điểm.</p>
+                  <div class="mt-3 flex items-center space-x-4 text-xs text-slate-400">
+                    <span><i class="fa-solid fa-users text-sky-400 mr-1"></i>Sĩ số: 4 học viên</span>
+                    <span><i class="fa-solid fa-clock text-amber-400 mr-1"></i>Thời lượng: 2.0 giờ</span>
+                  </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+                  <span v-if="session2Completed" class="text-xs text-emerald-400 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>Đã ghi nhận +300.000đ</span>
+                  <span v-else class="text-xs text-amber-400 font-semibold"><i class="fa-solid fa-hourglass-half mr-1"></i>Chờ xác nhận</span>
+                  <button v-if="!session2Completed" @click="doCompleteSession(2, 2.0)" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-lg transition flex items-center space-x-1.5">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Xác Nhận Đã Dạy Xong (+300k)</span>
+                  </button>
+                  <button v-else disabled class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-950 text-emerald-400 border border-emerald-800 cursor-not-allowed">
+                    <i class="fa-solid fa-circle-check mr-1"></i>Đã Chốt Công
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Business Note -->
+            <div class="mt-4 p-3 bg-purple-950/30 border border-purple-800/40 rounded-xl text-xs text-purple-200 flex items-start space-x-2">
+              <i class="fa-solid fa-lightbulb text-purple-400 mt-0.5"></i>
+              <span><b>Tối ưu theo góp ý của Thầy:</b> Hệ thống đã loại bỏ chức năng điểm danh học viên rườm rà. HLV chỉ tập trung vào chuyên môn giảng dạy trên Sân 4 và bấm 1 nút để tự động kết chuyển giờ công vào hệ thống lương.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: HLV TỰ DO (FREELANCE COACH B2B) -->
+        <div v-if="coachMode === 'freelance'" class="space-y-6">
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-base font-bold text-white flex items-center space-x-2">
+                  <i class="fa-solid fa-file-contract text-indigo-400"></i>
+                  <span>Hợp Đồng Thuê Sân Đào Tạo Định Kỳ B2B (Recurring Contract)</span>
+                </h3>
+                <p class="text-xs text-slate-400 mt-0.5">HLV tự do tự có học viên riêng, ký hợp đồng thuê cố định Sân 4 theo tháng với cơ chế ưu đãi đối tác.</p>
+              </div>
+              <span class="px-3 py-1 text-xs rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-semibold font-mono">
+                HD-COACH-HOANG-B2B
+              </span>
+            </div>
+
+            <!-- Contract Details Box -->
+            <div class="bg-slate-900 border border-indigo-800/40 rounded-xl p-5 space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div>
+                  <span class="text-slate-400">Đối tác HLV:</span>
+                  <div class="text-sm font-bold text-white mt-0.5">Coach Hoàng Minh (Freelance)</div>
+                </div>
+                <div>
+                  <span class="text-slate-400">Khung giờ thuê cố định:</span>
+                  <div class="text-sm font-bold text-indigo-300 mt-0.5">18:00 - 20:00 (Thứ 3 - 5 - 7) • SÂN 4</div>
+                </div>
+                <div>
+                  <span class="text-slate-400">Mức giá chiết khấu đối tác:</span>
+                  <div class="text-sm font-bold text-emerald-400 mt-0.5">170.000đ / giờ <span class="text-slate-400 text-xs font-normal">(-15% so với giá thường 200k)</span></div>
+                </div>
+                <div>
+                  <span class="text-slate-400">Tiền cọc hợp đồng:</span>
+                  <div class="text-sm font-bold text-amber-400 mt-0.5">5.000.000 VND <span class="text-emerald-400 text-xs">(Đã đóng đủ)</span></div>
+                </div>
+                <div>
+                  <span class="text-slate-400">Kỳ thanh toán:</span>
+                  <div class="text-sm font-bold text-white mt-0.5">Ngày 05 hàng tháng</div>
+                </div>
+                <div>
+                  <span class="text-slate-400">Trạng thái hợp đồng:</span>
+                  <div class="text-sm font-bold text-emerald-400 mt-0.5"><i class="fa-solid fa-circle-check mr-1"></i>Đang hiệu lực (ACTIVE)</div>
+                </div>
+              </div>
+
+              <!-- Action: Cancel Slot before 24h -->
+              <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl flex flex-col md:flex-row items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-white flex items-center space-x-1.5">
+                    <i class="fa-solid fa-shield-halved text-indigo-400"></i>
+                    <span>Quy chế báo hủy lịch trước 24 giờ:</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-1">
+                    Nếu HLV báo bận trước >= 24 giờ, hệ thống sẽ mở lại Sân 4 cho khách vãng lai đặt và HLV <b>không bị tính tiền ca này</b>.
+                  </p>
+                </div>
+                <button v-if="!b2bCancelled" @click="doCancelSlot(1)" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shadow transition flex items-center space-x-1.5 whitespace-nowrap">
+                  <i class="fa-solid fa-calendar-xmark"></i>
+                  <span>Báo Hủy Buổi Dạy Ngày Mai (Trước 24h)</span>
+                </button>
+                <div v-else class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-800 flex items-center space-x-1.5">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <span>Đã Hủy Lịch Ngày Mai (Slot Đã Mở Cho Khách Vãng Lai)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEAST PRIVILEGE SECURITY CALLOUT -->
+        <div class="p-4 bg-slate-950 border-l-4 border-purple-500 rounded-r-xl flex items-start space-x-3 text-xs shadow-md">
+          <i class="fa-solid fa-lock text-purple-400 text-base mt-0.5"></i>
+          <div>
+            <div class="font-bold text-white">NGUYÊN TẮC BẢO MẬT & PHÂN QUYỀN (LEAST PRIVILEGE) CHO HUẤN LUYỆN VIÊN:</div>
+            <p class="text-slate-400 mt-0.5">
+              • Huấn luyện viên chỉ được truy cập vào lịch đào tạo cá nhân và xác nhận giờ công trên <b>Sân 4 chuyên biệt</b>.<br>
+              • HLV <b>tuyệt đối không có quyền</b>: Đặt sân hộ cho khách, sử dụng máy POS thu tiền tại quầy, sửa đổi bảng giá hoặc xóa log hệ thống.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- PORTAL D: QUẢN LÝ CƠ SỞ (/manager) -->
+      <!-- =================================================================== -->
+      <section v-if="currentPortal === 'manager'" class="space-y-6">
+        <div class="bg-gradient-to-r from-amber-950 to-slate-900 border border-amber-800/60 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center space-x-2 mb-1">
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">CỔNG D · QUẢN LÝ KINH DOANH</span>
+              <span class="text-xs text-slate-400">• Cơ sở: 50B Nguyễn Du</span>
+            </div>
+            <h2 class="text-xl font-black text-white">Chủ Sân / Giám Đốc Điều Hành: Trần Chủ Sân</h2>
+            <p class="text-xs text-slate-300">Xem doanh thu, quản lý Sân dành riêng HLV, duyệt nghiệm thu sự cố mở lại sân.</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-slate-400">Doanh thu tạm tính hôm nay:</span>
+            <div class="text-2xl font-black text-emerald-400">1.865.000 VND</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 shadow">
+            <div class="text-xs text-slate-400">Tỷ lệ lấp đầy sân (Occupancy)</div>
+            <div class="text-2xl font-black text-white mt-1">78.5%</div>
+            <div class="text-xs text-emerald-400 mt-1"><i class="fa-solid fa-arrow-trend-up mr-1"></i>Giờ vàng 18h-20h kín 100%</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 shadow">
+            <div class="text-xs text-slate-400">Số lượt đặt sân hôm nay</div>
+            <div class="text-2xl font-black text-white mt-1">{{ state.bookings.length }} đơn</div>
+            <div class="text-xs text-sky-400 mt-1">Online & Quầy POS hoạt động bình thường</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 shadow">
+            <div class="text-xs text-slate-400">Sự cố đang chờ xử lý</div>
+            <div class="text-2xl font-black text-rose-400 mt-1">{{ state.incidents.filter(i=>i.status==='EMERGENCY_LOCKED').length }} sự cố</div>
+            <div class="text-xs text-slate-400 mt-1">Đã cấp voucher đền bù 50%</div>
+          </div>
+        </div>
+
+        <!-- Sân Riêng HLV & Nghiệm Thu Sự Cố -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Quản lý Sân Dành Riêng HLV -->
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
+            <h3 class="text-sm font-bold text-white flex items-center justify-between border-b border-slate-800 pb-2">
+              <span><i class="fa-solid fa-person-chalkboard text-purple-400 mr-2"></i>LỊCH HOẠT ĐỘNG SÂN 4 (DÀNH RIÊNG HLV)</span>
+              <span class="text-[10px] bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded font-bold">Sân Chuyên Biệt</span>
+            </h3>
+            <div class="space-y-2 text-xs">
+              <div v-for="sch in state.coach_schedules" :key="sch.booking_id" class="p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-white">{{ sch.coach_name }}</span>
+                  <span class="font-mono text-purple-400 font-bold">{{ sch.start_time.substring(0,5) }} - {{ sch.end_time.substring(0,5) }}</span>
+                </div>
+                <div class="text-slate-400 text-[11px]">Mã lịch: {{ sch.booking_code }} • Khóa cố định trên Sân 4</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Duyệt Nghiệm Thu Sự Cố Mở Lại Sân -->
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
+            <h3 class="text-sm font-bold text-white flex items-center justify-between border-b border-slate-800 pb-2">
+              <span><i class="fa-solid fa-screwdriver-wrench text-rose-400 mr-2"></i>NGHIỆM THU SỰ CỐ & MỞ LẠI SÂN</span>
+              <span class="text-xs text-slate-400">{{ state.incidents.length }} sự cố</span>
+            </h3>
+            <div class="space-y-3">
+              <div v-for="inc in state.incidents" :key="inc.id" class="p-3 rounded-xl border text-xs" :class="inc.status === 'EMERGENCY_LOCKED' ? 'bg-rose-950/20 border-rose-800' : 'bg-slate-900 border-slate-800'">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <span class="font-bold text-white">{{ inc.court_name }}: {{ inc.incident_type }}</span>
+                    <p class="text-slate-400 mt-1">{{ inc.description }}</p>
+                    <p class="text-[10px] text-slate-500 mt-1">Báo cáo bởi: {{ inc.reporter_name }}</p>
+                  </div>
+                  <div>
+                    <button v-if="inc.status === 'EMERGENCY_LOCKED'" @click="resolveIncident(inc.court_id)" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold shadow">
+                      <i class="fa-solid fa-check-circle mr-1"></i>Nghiệm Thu & Mở Lại
+                    </button>
+                    <span v-else class="font-bold text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Đã Sẵn Sàng</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- PORTAL E: QUẢN TRỊ KỸ THUẬT (/admin) -->
+      <!-- =================================================================== -->
+      <section v-if="currentPortal === 'admin'" class="space-y-6">
+        <div class="bg-gradient-to-r from-rose-950 to-slate-900 border border-rose-800/60 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center space-x-2 mb-1">
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">CỔNG E · QUẢN TRỊ HỆ THỐNG KỸ THUẬT</span>
+              <span class="text-xs text-slate-400">• Chuẩn Phân Quyền Least Privilege</span>
+            </div>
+            <h2 class="text-xl font-black text-white">Quản Trị Viên: Nguyễn Quản Trị (Admin Kỹ Thuật)</h2>
+            <p class="text-xs text-slate-300">
+              <i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1"></i>
+              <b>Đặc điểm cốt lõi:</b> Admin KHÔNG có quyền đặt sân, check-in hay thu ngân POS. Chỉ phụ trách cấu hình API, phân quyền và giám sát Audit Logs.
+            </p>
+          </div>
+          <div class="flex items-center space-x-2">
+            <button @click="triggerBackup" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white text-xs font-bold shadow-lg transition flex items-center space-x-1.5">
+              <i class="fa-solid fa-cloud-arrow-down"></i>
+              <span>Kích Hoạt Sao Lưu CSDL</span>
+            </button>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30">
+              <i class="fa-solid fa-server mr-1"></i>SQLite: OK
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 ADMIN METRIC CARDS -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Card 1: API Gateways -->
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2">
+            <div class="text-xs font-bold text-white flex items-center justify-between border-b border-slate-800 pb-2">
+              <span><i class="fa-solid fa-plug text-sky-400 mr-1.5"></i>CỔNG TÍCH HỢP NGOẠI VI</span>
+              <span class="text-[10px] text-emerald-400 font-mono">ALL ONLINE</span>
+            </div>
+            <div class="space-y-1.5 text-xs text-slate-300">
+              <div class="flex justify-between items-center">
+                <span>• VietQR Pro Banking:</span>
+                <span class="text-emerald-400 font-semibold font-mono text-[11px]"><i class="fa-solid fa-circle-check mr-1"></i>200 OK (24ms)</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span>• Zalo ZNS / SMS OTP:</span>
+                <span class="text-emerald-400 font-semibold font-mono text-[11px]"><i class="fa-solid fa-circle-check mr-1"></i>CONNECTED</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span>• Google Maps Geocoding:</span>
+                <span class="text-emerald-400 font-semibold font-mono text-[11px]"><i class="fa-solid fa-circle-check mr-1"></i>ACTIVE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Database Integrity -->
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2">
+            <div class="text-xs font-bold text-white flex items-center justify-between border-b border-slate-800 pb-2">
+              <span><i class="fa-solid fa-database text-rose-400 mr-1.5"></i>CƠ SỞ DỮ LIỆU CHUẨN 3NF</span>
+              <span class="text-[10px] text-sky-400 font-mono">14 TABLES</span>
+            </div>
+            <div class="space-y-1.5 text-xs text-slate-300">
+              <div class="flex justify-between items-center">
+                <span>• RDBMS Engine:</span>
+                <span class="text-white font-mono text-[11px]">SQLite 3 / ACID</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span>• Ràng buộc toàn vẹn:</span>
+                <span class="text-emerald-400 font-mono text-[11px]">100% Khóa Ngoại FK</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span>• Bảng Audit Logs:</span>
+                <span class="text-amber-400 font-mono text-[11px]">{{ state.audit_logs.length }} Bản ghi lưu vết</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: RBAC Security Policy -->
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2">
+            <div class="text-xs font-bold text-white flex items-center justify-between border-b border-slate-800 pb-2">
+              <span><i class="fa-solid fa-shield-halved text-amber-400 mr-1.5"></i>MA TRẬN BẢO MẬT (LEAST PRIVILEGE)</span>
+              <span class="text-[10px] text-rose-400 font-mono">STRICT</span>
+            </div>
+            <div class="text-[11px] text-slate-400 space-y-1">
+              <div>• <b>Admin:</b> Chỉ cấu hình API, backup, xem log. <b>Cấm đặt sân & POS</b>.</div>
+              <div>• <b>Staff:</b> Vận hành quầy, POS theo giỏ, First Responder khóa sân 30s.</div>
+              <div>• <b>Coach:</b> Quản lý Sân 4, chốt giờ công. <b>Không can thiệp thu tiền</b>.</div>
+              <div>• <b>Manager:</b> Toàn quyền phê duyệt nghiệm thu mở sân, cấu hình giá.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audit Logs Table -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <h3 class="text-sm font-bold text-white mb-3 flex items-center justify-between">
+            <span><i class="fa-solid fa-clipboard-list text-rose-400 mr-2"></i>NHẬT KÝ THAO TÁC HỆ THỐNG (AUDIT LOGS REALTIME)</span>
+            <span class="text-xs text-slate-400">Ghi nhận mọi hành vi của Nhân viên & Khách</span>
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="text-slate-400 border-b border-slate-800 pb-2">
+                <tr>
+                  <th class="py-2">Thời Gian</th>
+                  <th>Người Thực Hiện</th>
+                  <th>Hành Động</th>
+                  <th>Bảng & Bản Ghi</th>
+                  <th>Chi Tiết Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/60 font-mono">
+                <tr v-for="log in state.audit_logs" :key="log.id" class="hover:bg-slate-900/40">
+                  <td class="py-2 text-slate-400">{{ log.created_at }}</td>
+                  <td class="text-white font-semibold">{{ log.user_name || 'Khách Vãng Lai' }}</td>
+                  <td>
+                    <span :class="log.action.includes('EMERGENCY') ? 'text-rose-400 font-bold' : (log.action.includes('POS') ? 'text-amber-400' : 'text-emerald-400')">
+                      {{ log.action }}
+                    </span>
+                  </td>
+                  <td class="text-slate-400">{{ log.target_table }} #{{ log.record_id }}</td>
+                  <td class="text-slate-300 font-sans">{{ log.details }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+      Pickleball Court Management System • Sân 50B Nguyễn Du, Phường Bến Nghé, Quận 1, TP.HCM
+    </footer>
+
+    <!-- MODAL KHÓA KHẨN CẤP SÂN -->
+    <div v-if="showEmergencyModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="bg-slate-900 border border-rose-800/60 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-bold text-rose-400 text-base flex items-center space-x-2">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>Báo Sự Cố & Khóa Sân Khẩn Cấp</span>
+          </h3>
+          <button @click="showEmergencyModal = false" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Chọn sân gặp sự cố:</label>
+            <select v-model="incidentForm.courtId" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white">
+              <option v-for="c in state.courts" :key="c.id" :value="c.id">{{ c.name }}</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Loại sự cố:</label>
+            <select v-model="incidentForm.type" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white">
+              <option value="BROKEN_NET">Rách / Đứt Cáp Lưới</option>
+              <option value="LIGHT_FAILURE">Mất Điện / Chập Đèn Chiếu Sáng</option>
+              <option value="WET_FLOOR">Đọng Nước Mưa Trơn Trượt</option>
+              <option value="SURFACE_TEAR">Rách Thảm Sân Thi Đấu</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Ảnh bằng chứng hiện trường (Chống lạm quyền):</label>
+            <div class="p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-slate-400 flex items-center space-x-2">
+              <i class="fa-solid fa-camera text-sky-400"></i>
+              <span>/uploads/camera_san3_20261018.jpg</span>
+            </div>
+          </div>
+          <div class="p-3 bg-rose-950/30 border border-rose-900/50 rounded-xl text-[11px] text-rose-300">
+            Hệ thống sẽ khóa sân ngay lập tức trong 30 giây, gửi thông báo khẩn tới Quản lý và tự động cấp Voucher đền bù 50% cho khách bị ảnh hưởng.
+          </div>
+          <button @click="confirmEmergencyLock" class="w-full py-2.5 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-xs font-bold shadow">
+            Khóa Khẩn Cấp Sân Ngay Lập Tức
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const { createApp, ref, computed, onMounted } = Vue;
+
+    createApp({
+      setup() {
+        const currentPortal = ref('customer');
+        const customerMode = ref('guest');
+        const customerTab = ref('schedule');
+        const showEmergencyModal = ref(false);
+        const lookupCode = ref('');
+        const lookupResult = ref(null);
+        const selectedDate = ref(new Date().toISOString().substring(0, 10));
+
+        // Master Schedule Data
+        const scheduleData = ref({ courts: [], time_slots: [], grid: {} });
+
+        // Custom Booking Form
+        const customForm = ref({
+          court_id: 1,
+          booking_date: new Date().toISOString().substring(0, 10),
+          start_time: '18:00',
+          duration_minutes: 90,
+          guest_name: 'Trần Văn Nam',
+          guest_phone: '0912988777',
+          use_voucher: false
+        });
+
+        // POS Cart
+        const posCart = ref([]);
+        const posPaymentMethod = ref('CASH');
+
+        // Incident Form
+        const incidentForm = ref({ courtId: 3, type: 'BROKEN_NET' });
+
+        // Coach Portal State
+        const coachMode = ref('inhouse');
+        const coachTotalHours = ref(38);
+        const coachTotalIncome = ref(5700000);
+        const session2Completed = ref(false);
+        const b2bCancelled = ref(false);
+
+        const doCompleteSession = async (scheduleId, hours) => {
+          try {
+            const res = await fetch('/api/coach/complete-session', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                schedule_id: scheduleId,
+                coach_name: 'Coach Phạm Tuấn Kiệt',
+                hours: hours
+              })
+            });
+            const d = await res.json();
+            alert(d.message);
+            if (d.status === 'success') {
+              session2Completed.value = true;
+              coachTotalHours.value += hours;
+              coachTotalIncome.value += (hours * 150000);
+              loadState();
+            }
+          } catch (e) {
+            alert('Lỗi: ' + e);
+          }
+        };
+
+        const doCancelSlot = async (contractId) => {
+          if (!confirm('Bạn có chắc chắn muốn báo hủy buổi dạy ngày mai trên Sân 4 trước 24 giờ?')) return;
+          try {
+            const res = await fetch('/api/coach/cancel-slot', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contract_id: contractId,
+                coach_name: 'Coach Hoàng (B2B)'
+              })
+            });
+            const d = await res.json();
+            alert(d.message);
+            if (d.status === 'success') {
+              b2bCancelled.value = true;
+              loadState();
+              fetchSchedule();
+            }
+          } catch (e) {
+            alert('Lỗi: ' + e);
+          }
+        };
+
+        const state = ref({
+          courts: [], bookings: [], products: [], pos_orders: [],
+          incidents: [], audit_logs: [], member: {}, coach_schedules: [],
+          freelance_contract: {}, vouchers: [], price_rules: []
+        });
+
+        const availableStartTimes = computed(() => {
+          const times = [];
+          for (let h = 6; h <= 21; h++) {
+            times.push((h < 10 ? '0' : '') + h + ':00');
+            times.push((h < 10 ? '0' : '') + h + ':30');
+          }
+          return times;
+        });
+
+        const calculatedEndTime = computed(() => {
+          const [h, m] = customForm.value.start_time.split(':').map(Number);
+          const totalMins = h * 60 + m + customForm.value.duration_minutes;
+          const endH = Math.floor(totalMins / 60);
+          const endM = totalMins % 60;
+          return (endH < 10 ? '0' : '') + endH + ':' + (endM < 10 ? '0' : '') + endM;
+        });
+
+        const isPeakHour = (timeStr) => {
+          const h = parseInt(timeStr.split(':')[0]);
+          return h >= 17 && h < 21;
+        };
+
+        const estimatedAmount = computed(() => {
+          const court = state.value.courts.find(c => c.id === customForm.value.court_id);
+          const rate = court ? court.hourly_rate_standard : 150000;
+          const [h, m] = customForm.value.start_time.split(':').map(Number);
+          const totalBlocks = customForm.value.duration_minutes / 30;
+          let total = 0;
+          for (let i = 0; i < totalBlocks; i++) {
+            const blockMin = h * 60 + m + i * 30;
+            const hour = blockMin / 60.0;
+            if (hour >= 17 && hour < 21) {
+              total += 100000; // Peak 200k/h
+            } else if (hour >= 21 && hour < 23) {
+              total += 50000; // Night 100k/h
+            } else {
+              total += (rate / 2.0);
+            }
+          }
+          return total;
+        });
+
+        const estimatedFinalAmount = computed(() => {
+          let amt = estimatedAmount.value;
+          if (customerMode.value === 'member') {
+            amt -= (amt * 0.1); // 10% Gold
+            if (customForm.value.use_voucher) {
+              amt = Math.max(0, amt - 100000);
+            }
+          }
+          return Math.max(0, amt);
+        });
+
+        const posCartTotal = computed(() => {
+          return posCart.value.reduce((sum, it) => sum + (it.sale_price * it.quantity), 0);
+        });
+
+        const loadState = async () => {
+          try {
+            const res = await fetch('/api/state');
+            const data = await res.json();
+            if (data.status === 'success') {
+              state.value = data;
+            }
+          } catch (e) {
+            console.error('Error loading state:', e);
+          }
+        };
+
+        const fetchSchedule = async () => {
+          try {
+            const res = await fetch('/api/schedule?date=' + selectedDate.value);
+            const data = await res.json();
+            if (data.status === 'success') {
+              scheduleData.value = data;
+            }
+          } catch (e) {
+            console.error('Error fetching schedule:', e);
+          }
+        };
+
+        const getSlot = (courtId, timeStr) => {
+          if (scheduleData.value.grid && scheduleData.value.grid[courtId]) {
+            return scheduleData.value.grid[courtId][timeStr] || { status: 'AVAILABLE' };
+          }
+          return { status: 'AVAILABLE' };
+        };
+
+        const selectSlotFromGrid = (court, timeStr) => {
+          if (court.id === 4) {
+            alert('Sân 4 là Sân đào tạo dành riêng cho HLV, không thể đặt theo giờ lẻ!');
+            return;
+          }
+          customForm.value.court_id = court.id;
+          customForm.value.start_time = timeStr;
+          customerTab.value = 'booking';
+        };
+
+        const getCourtName = (id) => {
+          const c = state.value.courts.find(c => c.id === id);
+          return c ? c.name : 'Sân 1';
+        };
+
+        const formatVND = (num) => {
+          return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(num || 0);
+        };
+
+        const submitCustomBooking = async () => {
+          const endpoint = customerMode.value === 'guest' ? '/api/bookings/guest' : '/api/bookings/member';
+          const payload = {
+            court_id: customForm.value.court_id,
+            booking_date: customForm.value.booking_date,
+            start_time: customForm.value.start_time,
+            duration_minutes: customForm.value.duration_minutes
+          };
+
+          if (customerMode.value === 'guest') {
+            payload.guest_name = customForm.value.guest_name;
+            payload.guest_phone = customForm.value.guest_phone;
+          } else {
+            payload.use_voucher = customForm.value.use_voucher;
+          }
+
+          try {
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const d = await res.json();
+            alert(d.message);
+            if (d.status === 'success') {
+              loadState();
+              fetchSchedule();
+              customerTab.value = 'schedule';
+            }
+          } catch (e) {
+            alert('Lỗi đặt sân: ' + e);
+          }
+        };
+
+        const doCheckin = async (bookingId) => {
+          const res = await fetch('/api/bookings/checkin', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ booking_id: bookingId })
+          });
+          const d = await res.json();
+          alert(d.message);
+          loadState();
+          fetchSchedule();
+        };
+
+        const quickLockCourt = (courtId) => {
+          incidentForm.value.courtId = courtId;
+          showEmergencyModal.value = true;
+        };
+
+        const openEmergencyModal = () => {
+          showEmergencyModal.value = true;
+        };
+
+        const confirmEmergencyLock = async () => {
+          const res = await fetch('/api/incidents/emergency-lock', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              court_id: incidentForm.value.courtId,
+              incident_type: incidentForm.value.type
+            })
+          });
+          const d = await res.json();
+          alert(d.message);
+          showEmergencyModal.value = false;
+          loadState();
+          fetchSchedule();
+        };
+
+        const resolveIncident = async (courtId) => {
+          const res = await fetch('/api/incidents/resolve', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ court_id: courtId })
+          });
+          const d = await res.json();
+          alert(d.message);
+          loadState();
+          fetchSchedule();
+        };
+
+        // POS Cart actions
+        const addToCart = (product) => {
+          const existing = posCart.value.find(item => item.id === product.id);
+          if (existing) {
+            existing.quantity++;
+          } else {
+            posCart.value.push({ ...product, quantity: 1 });
+          }
+        };
+
+        const changeQty = (idx, delta) => {
+          posCart.value[idx].quantity += delta;
+          if (posCart.value[idx].quantity <= 0) {
+            posCart.value.splice(idx, 1);
+          }
+        };
+
+        const checkoutPOS = async () => {
+          if (!posCart.value.length) return;
+          const payload = {
+            items: posCart.value.map(item => ({ product_id: item.id, quantity: item.quantity })),
+            payment_method: posPaymentMethod.value,
+            customer_note: 'Đơn quầy'
+          };
+          try {
+            const res = await fetch('/api/pos/order', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const d = await res.json();
+            alert(d.message);
+            if (d.status === 'success') {
+              posCart.value = [];
+              loadState();
+            }
+          } catch (e) {
+            alert('Lỗi xuất hóa đơn: ' + e);
+          }
+        };
+
+        const openWalkinModal = async () => {
+          const name = prompt("Nhập tên khách đến trực tiếp:", "Khách Chơi Lẻ");
+          if (!name) return;
+          const res = await fetch('/api/bookings/walkin', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ customer_name: name, court_id: 1, duration_minutes: 60 })
+          });
+          const d = await res.json();
+          alert(d.message);
+          loadState();
+          fetchSchedule();
+        };
+
+        const doLookup = () => {
+          if (!lookupCode.value) {
+            alert("Vui lòng nhập mã đơn hoặc số điện thoại.");
+            return;
+          }
+          const found = state.value.bookings.find(b => b.booking_code.includes(lookupCode.value) || (b.guest_phone && b.guest_phone.includes(lookupCode.value)));
+          if (found) {
+            lookupResult.value = found;
+          } else {
+            alert("Không tìm thấy đơn đặt sân phù hợp với mã hoặc SĐT này.");
+            lookupResult.value = null;
+          }
+        };
+
+        const triggerBackup = async () => {
+          try {
+            const res = await fetch('/api/admin/backup', { method: 'POST' });
+            const d = await res.json();
+            alert(d.message);
+            loadState();
+          } catch (e) {
+            alert('Lỗi sao lưu: ' + e);
+          }
+        };
+
+        onMounted(() => {
+          loadState();
+          fetchSchedule();
+          setInterval(() => {
+            loadState();
+          }, 10000);
+        });
+
+        return {
+          currentPortal, customerMode, customerTab, showEmergencyModal,
+          lookupCode, lookupResult, selectedDate, scheduleData, customForm,
+          availableStartTimes, calculatedEndTime, isPeakHour, estimatedAmount,
+          estimatedFinalAmount, posCart, posPaymentMethod, posCartTotal,
+          incidentForm, state, formatVND, getSlot, selectSlotFromGrid, getCourtName,
+          submitCustomBooking, doCheckin, quickLockCourt, openEmergencyModal,
+          confirmEmergencyLock, resolveIncident, addToCart, changeQty, checkoutPOS,
+          openWalkinModal, doLookup, fetchSchedule,
+          coachMode, coachTotalHours, coachTotalIncome, session2Completed, b2bCancelled,
+          doCompleteSession, doCancelSlot, triggerBackup
+        };
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
