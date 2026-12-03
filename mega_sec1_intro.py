@@ -53,11 +53,11 @@ def build_section_1(doc):
     info_data = [
         ("Giảng viên hướng dẫn:", "TS. Đặng Hùng Vĩ"),
         ("Nhóm sinh viên thực hiện:", "Xu Xì Po"),
-        ("Sinh viên phụ trách đề tài:", "Thịnh (Nhóm trưởng) – [Điền Họ tên & MSSV]\n"
-                                      "Tịnh – [Điền Họ tên & MSSV]\n"
-                                      "Gia – [Điền Họ tên & MSSV]\n"
-                                      "Tín – [Điền Họ tên & MSSV]\n"
-                                      "Hưng – [Điền Họ tên & MSSV]"),
+        ("Sinh viên phụ trách đề tài:", "Trương Gia Thịnh (Nhóm trưởng) – 24CNTT2 (29/04/2006)\n"
+                                      "Lê Xuân Quốc Tịnh – 24CNTT2 (09/07/2006)\n"
+                                      "Võ Thanh Hoàng Gia – 24CNTT2 (24/09/2006)\n"
+                                      "Nguyễn Quốc Tín – 24CNTT1 (08/08/2006)\n"
+                                      "Phạm Quốc Hưng – 24CNTT1 (03/03/2006)"),
         ("Lớp học phần:", "Phân tích Hệ thống Thông tin"),
         ("Khóa học:", "2024 - 2028 (Học kỳ 1 năm học 2026 - 2027)"),
         ("Thời gian & Địa điểm:", "Đà Nẵng, Tháng 11 Năm 2026")

@@ -619,15 +619,15 @@ def build_section_5_6_7(doc):
     # 7.1 Phân công vai trò nhóm Xu Xì Po
     add_heading_2(doc, "7.1. Phân Công Vai Trò & Trách Nhiệm Thành Viên Nhóm Xu Xì Po")
 
-    headers_team = ["STT", "Thành Viên", "MSSV", "Vai Trò Trong Dự Án", "Nhiệm Vụ Cụ Thể Phụ Trách", "Tỷ Lệ Đóng Góp"]
+    headers_team = ["STT", "Họ và Tên", "Ngày Sinh / Lớp", "Vai Trò Trong Dự Án", "Nhiệm Vụ Cụ Thể Phụ Trách", "Tỷ Lệ Đóng Góp"]
     data_team = [
-        ["1", "Thịnh", "[MSSV]", "Nhóm trưởng / Backend & Kiến trúc hệ thống", "Chịu trách nhiệm tổng thể dự án, phát triển Controller Đặt sân, Timeline 30 phút & Check-in QR (mod_booking_Thinh), tổng hợp báo cáo.", "100%"],
-        ["2", "Tịnh", "[MSSV]", "Data Architect / Thiết kế & Vận hành CSDL", "Thiết kế mô hình CSDL 3NF 20 bảng, từ điển dữ liệu, vẽ sơ đồ ERD Mục 6 và phụ trách toàn bộ Tầng Model (web_demo/models/ & database/).", "100%"],
-        ["3", "Gia", "[MSSV]", "Frontend Lead / UI-UX Designer", "Khảo sát 5 website benchmark Mục 1, thiết kế giao diện 4 Portal trực quan và phụ trách Tầng View MVC (web_demo/views/).", "100%"],
-        ["4", "Tín", "[MSSV]", "Business Analyst (BA) & Nghiệp vụ POS/Sự cố", "Đặc tả 38 thực thể Mục 3, cây phân rã chức năng & 40 bảng IPO Mục 4, phát triển Controller POS Quầy & Khóa sân Sự cố (mod_pos_incident_Tin).", "100%"],
-        ["5", "Hưng", "[MSSV]", "QA-QC Lead, Admin & Cloud DevOps", "Xây dựng kịch bản kiểm thử, ma trận CRUD Mục 5, phát triển Controller HLV Sân 4 & Admin/Backup (mod_coach_admin_Hung) và cấu hình Cloud Server.", "100%"]
+        ["1", "Trương Gia Thịnh", "29-04-2006\n24CNTT2", "Nhóm trưởng / Backend & Kiến trúc hệ thống", "Chịu trách nhiệm tổng thể dự án, phát triển Controller Đặt sân, Timeline 30 phút & Check-in QR (mod_booking_Thinh), tổng hợp báo cáo.", "100%"],
+        ["2", "Lê Xuân Quốc Tịnh", "09-07-2006\n24CNTT2", "Data Architect / Thiết kế & Vận hành CSDL", "Thiết kế mô hình CSDL 3NF 20 bảng, từ điển dữ liệu, vẽ sơ đồ ERD Mục 6 và phụ trách toàn bộ Tầng Model (web_demo/models/ & database/).", "100%"],
+        ["3", "Võ Thanh Hoàng Gia", "24-09-2006\n24CNTT2", "Frontend Lead / UI-UX Designer", "Khảo sát 5 website benchmark Mục 1, thiết kế giao diện 4 Portal trực quan và phụ trách Tầng View MVC (web_demo/views/).", "100%"],
+        ["4", "Nguyễn Quốc Tín", "08-08-2006\n24CNTT1", "Business Analyst (BA) & Nghiệp vụ POS/Sự cố", "Đặc tả 38 thực thể Mục 3, cây phân rã chức năng & 40 bảng IPO Mục 4, phát triển Controller POS Quầy & Khóa sân Sự cố (mod_pos_incident_Tin).", "100%"],
+        ["5", "Phạm Quốc Hưng", "03-03-2006\n24CNTT1", "QA-QC Lead, Admin & Cloud DevOps", "Xây dựng kịch bản kiểm thử, ma trận CRUD Mục 5, phát triển Controller HLV Sân 4 & Admin/Backup (mod_coach_admin_Hung) và cấu hình Cloud Server.", "100%"]
     ]
-    format_general_table(doc, headers_team, data_team, [0.5, 1.4, 1.0, 2.0, 3.4, 0.7])
+    format_general_table(doc, headers_team, data_team, [0.5, 1.6, 1.1, 1.9, 3.2, 0.7])
 
     # 7.2 Lộ trình 15 tuần
     add_heading_2(doc, "7.2. Lộ Trình Kế Hoạch Triển Khai Dự Án 15 Tuần (6 Giai Đoạn)")
@@ -675,13 +675,13 @@ def build_section_5_6_7(doc):
 
     headers_mvc = ["STT", "Thành Viên Phụ Trách", "Tầng MVC / Mô Đun Đảm Nhận", "Thư Mục Trên GitHub", "Các Tệp Mã Nguồn Chính"]
     data_mvc = [
-        ["1", "Thịnh", "Controller: Đặt sân, Timeline 30 phút & Check-in QR", "web_demo/controllers/mod_booking_Thinh/ & web_demo/app.py", "booking_controller.py, __init__.py, README.md, app.py"],
-        ["2", "Tịnh", "Model: Kết nối CSDL 3NF & Xử lý Nghiệp vụ Dữ liệu", "web_demo/models/ & database/", "db_connection.py, court_booking_model.py, pos_inventory_model.py, incident_voucher_model.py, coach_audit_model.py, schema.sql, seed.sql"],
-        ["3", "Gia", "View: Giao diện Responsive 4 Cổng Portal", "web_demo/views/", "page_view.py, templates/index.html, README.md"],
-        ["4", "Tín", "Controller: Bán hàng POS Quầy & Xử lý Sự cố Khẩn cấp", "web_demo/controllers/mod_pos_incident_Tin/", "pos_incident_controller.py, __init__.py, README.md"],
-        ["5", "Hưng", "Controller: HLV Sân 4, Admin Audit & Cloud DevOps", "web_demo/controllers/mod_coach_admin_Hung/ & gốc dự án", "coach_admin_controller.py, wsgi.py, Procfile, render.yaml, railway.json, requirements.txt"]
+        ["1", "Trương Gia Thịnh (24CNTT2)", "Controller: Đặt sân, Timeline 30 phút & Check-in QR", "web_demo/controllers/mod_booking_Thinh/ & web_demo/app.py", "booking_controller.py, __init__.py, README.md, app.py"],
+        ["2", "Lê Xuân Quốc Tịnh (24CNTT2)", "Model: Kết nối CSDL 3NF & Xử lý Nghiệp vụ Dữ liệu", "web_demo/models/ & database/", "db_connection.py, court_booking_model.py, pos_inventory_model.py, incident_voucher_model.py, coach_audit_model.py, schema.sql, seed.sql"],
+        ["3", "Võ Thanh Hoàng Gia (24CNTT2)", "View: Giao diện Responsive 4 Cổng Portal", "web_demo/views/", "page_view.py, templates/index.html, README.md"],
+        ["4", "Nguyễn Quốc Tín (24CNTT1)", "Controller: Bán hàng POS Quầy & Xử lý Sự cố Khẩn cấp", "web_demo/controllers/mod_pos_incident_Tin/", "pos_incident_controller.py, __init__.py, README.md"],
+        ["5", "Phạm Quốc Hưng (24CNTT1)", "Controller: HLV Sân 4, Admin Audit & Cloud DevOps", "web_demo/controllers/mod_coach_admin_Hung/ & gốc dự án", "coach_admin_controller.py, wsgi.py, Procfile, render.yaml, railway.json, requirements.txt"]
     ]
-    format_general_table(doc, headers_mvc, data_mvc, [0.5, 1.4, 2.4, 2.4, 2.3])
+    format_general_table(doc, headers_mvc, data_mvc, [0.5, 1.7, 2.2, 2.3, 2.3])
 
     # 7.5 Triển khai Cloud Server & Link truy cập hệ thống
     add_heading_2(doc, "7.5. Triển Khai Hệ Thống Web Lên Cloud Server & Liên Kết Truy Cập")

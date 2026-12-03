@@ -1,8 +1,7 @@
 # MÔ ĐUN ĐẶT SÂN TRỰC TUYẾN, TIMELINE & CHECK-IN QR
 
-* **Thành viên phụ trách**: **Thịnh** (`[Điền Họ và tên đầy đủ - MSSV]`)
+* **Thành viên phụ trách**: **Trương Gia Thịnh** (Lớp: 24CNTT2 — Ngày sinh: 29/04/2006)
 * **Vai trò**: Nhóm trưởng / Backend & Kiến trúc hệ thống
-* **Tài khoản GitHub**: `<Dien_Username_GitHub_Thinh>`
 * **Các API & Nghiệp vụ đảm nhận**:
   - `GET /api/state`: Đồng bộ trạng thái toàn bộ 4 sân, đơn đặt, thành viên VIP, voucher.
   - `GET /api/schedule`: Ma trận lịch trống theo block 30 phút (06:00 - 22:30).

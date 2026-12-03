@@ -1,8 +1,7 @@
 # MÔ ĐUN HUẤN LUYỆN VIÊN SÂN 4, QUẢN TRỊ ADMIN & CLOUD DEVOPS
 
-* **Thành viên phụ trách**: **Hưng** (`[Điền Họ và tên đầy đủ - MSSV]`)
+* **Thành viên phụ trách**: **Phạm Quốc Hưng** (Lớp: 24CNTT1 — Ngày sinh: 03/03/2006)
 * **Vai trò**: QA-QC Lead / Quản trị Admin & Triển khai Cloud Server
-* **Tài khoản GitHub**: `<Dien_Username_GitHub_Hung>`
 * **Các API & Nghiệp vụ đảm nhận**:
   - `POST /api/coach/complete-session`: Xác nhận hoàn thành buổi dạy Sân 4, ghi nhận giờ công và thù lao huấn luyện viên.
   - `POST /api/coach/cancel-slot`: Quản lý quy chế báo hủy slot thuê bao B2B trước 24 giờ không phạt cọc, tự động giải phóng sân.

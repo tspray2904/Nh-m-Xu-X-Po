@@ -2,7 +2,7 @@
 
 > **Đồ án môn học**: Phân tích & Thiết kế Hệ thống Thông tin  
 > **Giảng viên hướng dẫn**: TS. Đặng Hùng Vĩ  
-> **Nhóm thực hiện**: Nhóm Xu Xì Po (**Thịnh, Tịnh, Gia, Tín, Hưng**)  
+> **Nhóm thực hiện**: Nhóm Xu Xì Po  
 > **GitHub Repository**: https://github.com/tspray2904/Nh-m-Xu-X-Po  
 > **Cloud Web Link (Render/Railway)**: *[Cập nhật link sau khi Deploy bước bên dưới]*
 
@@ -10,43 +10,43 @@
 
 ## 👥 PHÂN CÔNG THÀNH VIÊN & CẤU TRÚC THƯ MỤC CHUẨN MVC TRÊN GITHUB
 
-Dự án được tổ chức theo **kiến trúc MVC (Model - View - Controller)** với Flask Blueprints, phân tách rõ ràng thư mục phụ trách cho **5 thành viên** trong nhóm:
+Dự án được tổ chức theo **kiến trúc MVC (Model - View - Controller)** với Flask Blueprints, phân tách rõ ràng thư mục phụ trách cho **5 thành viên** trong nhóm Xu Xì Po:
 
-| STT | Thành viên | Vai trò | Tầng MVC / Mô đun | Thư mục phụ trách trên GitHub |
-| :---: | :--- | :--- | :--- | :--- |
-| **1** | **Thịnh** | Nhóm trưởng / Backend & Kiến trúc | Controller: Đặt sân, Timeline & Check-in QR | [`web_demo/controllers/mod_booking_Thinh/`](web_demo/controllers/mod_booking_Thinh/) & [`web_demo/app.py`](web_demo/app.py) |
-| **2** | **Tịnh** | Data Architect / CSDL 3NF | Model & CSDL 3NF (20 bảng) | [`web_demo/models/`](web_demo/models/) & [`database/`](database/) |
-| **3** | **Gia** | Frontend Lead / UI-UX Designer | View: Giao diện 4 Cổng Portal | [`web_demo/views/`](web_demo/views/) |
-| **4** | **Tín** | Senior BA / Nghiệp vụ POS & Sự cố | Controller: Bán hàng POS & Khóa sân Sự cố | [`web_demo/controllers/mod_pos_incident_Tin/`](web_demo/controllers/mod_pos_incident_Tin/) |
-| **5** | **Hưng** | QA-QC, Admin & Cloud DevOps | Controller: HLV Sân 4, Admin Audit & Cloud Deploy | [`web_demo/controllers/mod_coach_admin_Hung/`](web_demo/controllers/mod_coach_admin_Hung/) & cấu hình Cloud gốc |
+| STT | Họ và Tên | Ngày sinh | Lớp | Vai trò | Tầng MVC / Mô đun | Thư mục phụ trách trên GitHub |
+| :---: | :--- | :---: | :---: | :--- | :--- | :--- |
+| **1** | **Trương Gia Thịnh** | 29-04-2006 | 24CNTT2 | Nhóm trưởng / Backend & Kiến trúc | Controller: Đặt sân, Timeline & Check-in QR | [`web_demo/controllers/mod_booking_Thinh/`](web_demo/controllers/mod_booking_Thinh/) & [`web_demo/app.py`](web_demo/app.py) |
+| **2** | **Lê Xuân Quốc Tịnh** | 09-07-2006 | 24CNTT2 | Data Architect / CSDL 3NF | Model & CSDL 3NF (20 bảng) | [`web_demo/models/`](web_demo/models/) & [`database/`](database/) |
+| **3** | **Võ Thanh Hoàng Gia** | 24-09-2006 | 24CNTT2 | Frontend Lead / UI-UX Designer | View: Giao diện 4 Cổng Portal | [`web_demo/views/`](web_demo/views/) |
+| **4** | **Nguyễn Quốc Tín** | 08-08-2006 | 24CNTT1 | Senior BA / Nghiệp vụ POS & Sự cố | Controller: Bán hàng POS & Khóa sân Sự cố | [`web_demo/controllers/mod_pos_incident_Tin/`](web_demo/controllers/mod_pos_incident_Tin/) |
+| **5** | **Phạm Quốc Hưng** | 03-03-2006 | 24CNTT1 | QA-QC, Admin & Cloud DevOps | Controller: HLV Sân 4, Admin Audit & Cloud | [`web_demo/controllers/mod_coach_admin_Hung/`](web_demo/controllers/mod_coach_admin_Hung/) & cấu hình Cloud gốc |
 
 ### Cây thư mục dự án chuẩn MVC:
 ```text
-├── wsgi.py                                # [Hưng] Entry point WSGI (Gunicorn) cho Cloud Server
-├── Procfile                               # [Hưng] Lệnh chạy Production cho Render / Railway / Koyeb
-├── render.yaml                            # [Hưng] Blueprint tự động deploy lên Render.com
-├── railway.json                           # [Hưng] Cấu hình deploy lên Railway.app
-├── requirements.txt                       # [Hưng] Flask, Gunicorn
-├── runtime.txt                            # [Hưng] Python 3.11.9
+├── wsgi.py                                # [Phạm Quốc Hưng] Entry point WSGI (Gunicorn) cho Cloud Server
+├── Procfile                               # [Phạm Quốc Hưng] Lệnh chạy Production cho Render / Railway / Koyeb
+├── render.yaml                            # [Phạm Quốc Hưng] Blueprint tự động deploy lên Render.com
+├── railway.json                           # [Phạm Quốc Hưng] Cấu hình deploy lên Railway.app
+├── requirements.txt                       # [Phạm Quốc Hưng] Flask, Gunicorn
+├── runtime.txt                            # [Phạm Quốc Hưng] Python 3.11.9
 ├── Bao_Cao_He_Thong_Pickleball_50B_Nguyen_Du.docx
 ├── Quan_Ly_San_Pickleball_Updated.pptx
-├── database/                              # [Tịnh] schema.sql, seed.sql, pickleball_demo.db
+├── database/                              # [Lê Xuân Quốc Tịnh] schema.sql, seed.sql, pickleball_demo.db
 └── web_demo/
-    ├── app.py                             # [Thịnh] App Factory MVC (đăng ký View + 3 Module Controllers)
+    ├── app.py                             # [Trương Gia Thịnh] App Factory MVC (đăng ký View + 3 Module Controllers)
     ├── pickleball_demo.db                 # CSDL SQLite tích hợp sẵn dữ liệu chuẩn 3NF
-    ├── models/                            # [TẦNG MODEL - Tịnh]
+    ├── models/                            # [TẦNG MODEL - Lê Xuân Quốc Tịnh]
     │   ├── db_connection.py
     │   ├── court_booking_model.py
     │   ├── pos_inventory_model.py
     │   ├── incident_voucher_model.py
     │   └── coach_audit_model.py
-    ├── views/                             # [TẦNG VIEW - Gia]
+    ├── views/                             # [TẦNG VIEW - Võ Thanh Hoàng Gia]
     │   ├── page_view.py
     │   └── templates/index.html
     └── controllers/                       # [TẦNG CONTROLLER - Chia theo Thành viên]
-        ├── mod_booking_Thinh/             # [Thịnh] Đặt sân, Timeline & Check-in QR
-        ├── mod_pos_incident_Tin/          # [Tín] POS Quầy & Sự cố Khẩn cấp
-        └── mod_coach_admin_Hung/          # [Hưng] HLV Sân 4, Admin Backup & Healthcheck
+        ├── mod_booking_Thinh/             # [Trương Gia Thịnh] Đặt sân, Timeline & Check-in QR
+        ├── mod_pos_incident_Tin/          # [Nguyễn Quốc Tín] POS Quầy & Sự cố Khẩn cấp
+        └── mod_coach_admin_Hung/          # [Phạm Quốc Hưng] HLV Sân 4, Admin Backup & Healthcheck
 ```
 
 ---
@@ -96,4 +96,4 @@ Truy cập trình duyệt tại: **http://127.0.0.1:5000**
 | **4** | **Sơ đồ ERD chuẩn 3NF** | [`erd_diagram.png`](erd_diagram.png) | 20 bảng thực thể, 30+ quan hệ 1–N, N–M và 1–1 toàn vẹn. |
 
 ---
-*Bản quyền đồ án thuộc về Nhóm Xu Xì Po (Thịnh, Tịnh, Gia, Tín, Hưng) - Khoa Toán - Tin, Trường Đại học Sư phạm – Đại học Đà Nẵng (2026).*
+*Bản quyền đồ án thuộc về Nhóm Xu Xì Po (Trương Gia Thịnh, Lê Xuân Quốc Tịnh, Võ Thanh Hoàng Gia, Nguyễn Quốc Tín, Phạm Quốc Hưng) - Khoa Toán - Tin, Trường Đại học Sư phạm – Đại học Đà Nẵng (2026).*
