@@ -662,6 +662,50 @@ def build_section_5_6_7(doc):
     ]
     format_general_table(doc, headers_kanban, data_kanban, [0.7, 2.2, 1.0, 0.9, 0.9, 1.0, 0.9, 1.4])
 
+    # 7.4 Tổ chức dự án theo mô hình MVC & Phân chia thư mục thành viên trên GitHub
+    add_heading_2(doc, "7.4. Kiến Trúc Mã Nguồn Chuẩn MVC & Phân Chia Thư Mục Thành Viên Trên GitHub")
+
+    add_body_p(
+        doc,
+        "Thực hiện đúng yêu cầu của TS. Đặng Hùng Vĩ về tổ chức xây dựng dự án lập trình theo nhóm, "
+        "toàn bộ ứng dụng Web Quản lý Sân Pickleball 50B Nguyễn Du được tái cấu trúc theo mô hình kiến trúc "
+        "MVC (Model - View - Controller) sử dụng Flask Blueprints. Mỗi tầng kiến trúc và từng mô đun nghiệp vụ "
+        "được phân tách thành các thư mục độc lập gắn với tên thành viên phụ trách trên kho lưu trữ GitHub chính thức:\n"
+        "• Đường dẫn GitHub Repository: https://github.com/tspray2904/Nh-m-Xu-X-Po"
+    )
+
+    headers_mvc = ["STT", "Thành Viên Phụ Trách", "Tầng MVC / Mô Đun Đảm Nhận", "Thư Mục Trên GitHub", "Các Tệp Mã Nguồn Chính"]
+    data_mvc = [
+        ["1", "Phan Thị Thanh Huyền", "Controller: Quản lý & Huấn luyện viên Sân 4", "web_demo/controllers/mod_coach_manager_Huyen/", "coach_manager_controller.py, __init__.py, README.md"],
+        ["2", "Lý Thị Dung", "Model: Kết nối CSDL 3NF & Xử lý Dữ liệu", "web_demo/models/ & database/", "db_connection.py, court_booking_model.py, pos_inventory_model.py, incident_voucher_model.py, coach_audit_model.py, schema.sql, seed.sql"],
+        ["3", "Huỳnh Cát Thanh Trúc", "Controller: Bán hàng POS & Sự cố Khẩn cấp", "web_demo/controllers/mod_pos_incident_Truc/", "pos_incident_controller.py, __init__.py, README.md"],
+        ["4", "Đồng Ngọc Phúc", "Controller: Đặt sân, Timeline & Check-in QR", "web_demo/controllers/mod_booking_Phuc/", "booking_controller.py, __init__.py, README.md"],
+        ["5", "Huỳnh Anh Tài", "View: Giao diện Responsive 4 Cổng Portal", "web_demo/views/", "page_view.py, templates/index.html, README.md"],
+        ["6", "Nguyễn Đức Hoàng", "Controller: Quản trị Admin, Audit Logs & Cloud DevOps", "web_demo/controllers/mod_admin_system_Hoang/ & gốc dự án", "admin_system_controller.py, wsgi.py, Procfile, render.yaml, railway.json, requirements.txt"]
+    ]
+    format_general_table(doc, headers_mvc, data_mvc, [0.5, 1.8, 2.2, 2.3, 2.2])
+
+    # 7.5 Triển khai Cloud Server & Link truy cập hệ thống
+    add_heading_2(doc, "7.5. Triển Khai Hệ Thống Web Lên Cloud Server & Liên Kết Truy Cập")
+
+    add_body_p(
+        doc,
+        "Nhằm phục vụ giảng viên TS. Đặng Hùng Vĩ truy cập kiểm tra và trải nghiệm trực tiếp hệ thống trên Internet "
+        "mà không cần cài đặt môi trường lập trình nội bộ, nhóm đã cấu hình đầy đủ hạ tầng triển khai Production "
+        "(WSGI Gunicorn, Procfile, render.yaml, railway.json, runtime.txt và endpoint kiểm tra sức khỏe /health) "
+        "tương thích với cơ sở dữ liệu SQLite (pickleball_demo.db kèm cơ chế tự động khởi tạo schema.sql + seed.sql)."
+    )
+
+    add_callout(
+        doc,
+        "• Kho mã nguồn GitHub (MVC + Thư mục thành viên): https://github.com/tspray2904/Nh-m-Xu-X-Po\n"
+        "• Nền tảng Cloud Server lựa chọn: Render.com (hoặc Railway.app) kết nối tự động Auto-Deploy từ nhánh main trên GitHub.\n"
+        "• Đường dẫn Web Online cho Giảng viên truy cập: [https://pickleball-50b-nguyen-du.onrender.com — CẬP NHẬT LINK CHÍNH THỨC SAU KHI BẤM DEPLOY TRÊN RENDER]\n"
+        "• Endpoint kiểm tra trạng thái hệ thống (Healthcheck): /health (HTTP 200 OK).",
+        title="THÔNG TIN TRUY CẬP GITHUB & CLOUD SERVER HỆ THỐNG (NHÓM XU XÌ PO)",
+        hex_bg="ECFDF5", hex_border="10B981"
+    )
+
     # =========================================================================
     # KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
     # =========================================================================
