@@ -619,28 +619,27 @@ def build_section_5_6_7(doc):
     # 7.1 Phân công vai trò nhóm Xu Xì Po
     add_heading_2(doc, "7.1. Phân Công Vai Trò & Trách Nhiệm Thành Viên Nhóm Xu Xì Po")
 
-    headers_team = ["STT", "Họ và Tên", "MSSV", "Vai Trò Trong Dự Án", "Nhiệm Vụ Cụ Thể Phụ Trách", "Tỷ Lệ Đóng Góp"]
+    headers_team = ["STT", "Thành Viên", "MSSV", "Vai Trò Trong Dự Án", "Nhiệm Vụ Cụ Thể Phụ Trách", "Tỷ Lệ Đóng Góp"]
     data_team = [
-        ["1", "Phan Thị Thanh Huyền", "2100001234", "Nhóm trưởng / PM & Lead Architect", "Chịu trách nhiệm tổng thể dự án, khảo sát thực tế 50B Nguyễn Du, thiết kế kiến trúc hệ thống, viết tài liệu Mục 1, Mục 2, Mục 7.", "100%"],
-        ["2", "Lý Thị Dung", "2100002345", "Data Architect / Database Specialist", "Thiết kế mô hình CSDL 3NF, xây dựng từ điển dữ liệu 20 bảng, vẽ sơ đồ ERD, quản trị toàn vẹn khóa ngoại Mục 6.", "100%"],
-        ["3", "Huỳnh Cát Thanh Trúc", "2100003456", "Senior Business Analyst (BA)", "Đặc tả chi tiết 38 thực thể Mục 3, cây phân rã chức năng, xây dựng toàn bộ 40 bảng IPO chuẩn 7 mục Mục 4.", "100%"],
-        ["4", "Đồng Ngọc Phúc", "2100004567", "Backend Engineer / Integration Lead", "Phát triển Backend Flask/Python, tích hợp cổng VietQR động PayOS/Cassiopia, xử lý Webhook, kiểm soát luồng Workflow Mục 5.", "100%"],
-        ["5", "Huỳnh Anh Tài", "2100005678", "Frontend Lead / UI-UX Designer", "Thiết kế giao diện 4 Portal trực quan (Portal A: Khách, Portal B: Quầy, Portal C: HLV, Portal D: Quản lý), khảo sát 5 website benchmark Mục 1.", "100%"],
-        ["6", "Nguyễn Đức Hoàng", "2100006789", "QA-QC Lead / DevOps Specialist", "Xây dựng kịch bản kiểm thử (Test Cases), đối soát CRUD Matrix Mục 5, cấu hình SQLite/PostgreSQL, đóng gói tài liệu báo cáo.", "100%"]
+        ["1", "Thịnh", "[MSSV]", "Nhóm trưởng / Backend & Kiến trúc hệ thống", "Chịu trách nhiệm tổng thể dự án, phát triển Controller Đặt sân, Timeline 30 phút & Check-in QR (mod_booking_Thinh), tổng hợp báo cáo.", "100%"],
+        ["2", "Tịnh", "[MSSV]", "Data Architect / Thiết kế & Vận hành CSDL", "Thiết kế mô hình CSDL 3NF 20 bảng, từ điển dữ liệu, vẽ sơ đồ ERD Mục 6 và phụ trách toàn bộ Tầng Model (web_demo/models/ & database/).", "100%"],
+        ["3", "Gia", "[MSSV]", "Frontend Lead / UI-UX Designer", "Khảo sát 5 website benchmark Mục 1, thiết kế giao diện 4 Portal trực quan và phụ trách Tầng View MVC (web_demo/views/).", "100%"],
+        ["4", "Tín", "[MSSV]", "Business Analyst (BA) & Nghiệp vụ POS/Sự cố", "Đặc tả 38 thực thể Mục 3, cây phân rã chức năng & 40 bảng IPO Mục 4, phát triển Controller POS Quầy & Khóa sân Sự cố (mod_pos_incident_Tin).", "100%"],
+        ["5", "Hưng", "[MSSV]", "QA-QC Lead, Admin & Cloud DevOps", "Xây dựng kịch bản kiểm thử, ma trận CRUD Mục 5, phát triển Controller HLV Sân 4 & Admin/Backup (mod_coach_admin_Hung) và cấu hình Cloud Server.", "100%"]
     ]
-    format_general_table(doc, headers_team, data_team, [0.5, 1.8, 1.1, 1.8, 3.1, 0.7])
+    format_general_table(doc, headers_team, data_team, [0.5, 1.4, 1.0, 2.0, 3.4, 0.7])
 
     # 7.2 Lộ trình 15 tuần
     add_heading_2(doc, "7.2. Lộ Trình Kế Hoạch Triển Khai Dự Án 15 Tuần (6 Giai Đoạn)")
 
     headers_schedule = ["Giai Đoạn", "Thời Gian", "Hạng Mục Công Việc Trọng Tâm", "Sản Phẩm Đầu Ra (Deliverables)", "Người Phụ Trách"]
     data_schedule = [
-        ["Giai đoạn 1", "Tuần 1 - Tuần 3", "Khảo sát thực địa sân 50B Nguyễn Du, phỏng vấn chủ sân và khách hàng; phân tích đối chuẩn 5 website quốc tế và trong nước.", "Tài liệu Đặc tả Mục tiêu, Khảo sát 5 Website Benchmark, Bảng FR 100+ yêu cầu.", "Huyền, Trúc, Tài"],
-        ["Giai đoạn 2", "Tuần 4 - Tuần 6", "Phân tích hệ thống: Định nghĩa 38 thực thể, thiết kế cây phân rã chức năng, viết bảng đặc tả IPO và xây dựng mô hình CSDL 3NF.", "Tài liệu Mục 3 (Entities), Mục 4 (IPO Tables), Mục 6 (CSDL 3NF & ERD Diagram).", "Dung, Trúc, Phúc"],
-        ["Giai đoạn 3", "Tuần 7 - Tuần 9", "Phát triển phân hệ cốt lõi: Module Đặt sân trực tuyến (Portal A), Giữ chỗ 5 phút, Tích hợp VietQR động và Màn hình Tiếp tân Check-in (Portal B).", "Source code phân hệ Booking, VietQR Webhook handler, Màn hình trực quan timeline.", "Phúc, Tài, Hoàng"],
-        ["Giai đoạn 4", "Tuần 10 - Tuần 11", "Phát triển phân hệ mở rộng: Module Quản lý bán lẻ POS & Kho F&B, Module Khóa lịch đào tạo HLV Sân 4 (Portal C), Module Khóa sân sự cố khẩn cấp.", "Source code POS bán lẻ, Portal HLV điểm danh, Quy trình bồi thường voucher sự cố.", "Phúc, Dung, Tài"],
-        ["Giai đoạn 5", "Tuần 12 - Tuần 13", "Phát triển phân hệ Báo cáo & Kiểm toán: Dashboard Giám đốc (Portal D), Kết quỹ ca trực, Đối soát ngân hàng và Kiểm thử toàn diện hệ thống.", "Dashboard Analytics, Bảng đối soát kế toán, Báo cáo kiểm thử 120 Test cases.", "Huyền, Dung, Hoàng"],
-        ["Giai đoạn 6", "Tuần 14 - Tuần 15", "Triển khai thử nghiệm (Pilot Test) tại sân 50B Nguyễn Du, hoàn thiện báo cáo đồ án trên 100 trang và bảo vệ trước Hội đồng TS. Đặng Hùng Vĩ.", "Báo cáo Word hoàn chỉnh, Slide thuyết trình PPTX, Video clip demo thực tế hệ thống.", "Cả nhóm Xu Xì Po"]
+        ["Giai đoạn 1", "Tuần 1 - Tuần 3", "Khảo sát thực địa sân 50B Nguyễn Du, phỏng vấn chủ sân và khách hàng; phân tích đối chuẩn 5 website quốc tế và trong nước.", "Tài liệu Đặc tả Mục tiêu, Khảo sát 5 Website Benchmark, Bảng FR 100+ yêu cầu.", "Thịnh, Gia, Tín"],
+        ["Giai đoạn 2", "Tuần 4 - Tuần 6", "Phân tích hệ thống: Định nghĩa 38 thực thể, thiết kế cây phân rã chức năng, viết bảng đặc tả IPO và xây dựng mô hình CSDL 3NF.", "Tài liệu Mục 3 (Entities), Mục 4 (IPO Tables), Mục 6 (CSDL 3NF & ERD Diagram).", "Tịnh, Tín, Thịnh"],
+        ["Giai đoạn 3", "Tuần 7 - Tuần 9", "Phát triển phân hệ cốt lõi theo MVC: Tầng Model, Đặt sân trực tuyến (Portal A), Giữ chỗ 5 phút, VietQR và Check-in QR (Portal B).", "Source code MVC phân hệ Booking, Tầng Model SQLite, Giao diện Timeline 4 cổng.", "Thịnh, Tịnh, Gia"],
+        ["Giai đoạn 4", "Tuần 10 - Tuần 11", "Phát triển phân hệ mở rộng: Controller POS bán lẻ & Kho F&B, Khóa sân sự cố khẩn cấp, Controller HLV Sân 4 & Admin Audit Logs.", "Source code mod_pos_incident_Tin, mod_coach_admin_Hung và quy trình Voucher sự cố.", "Tín, Hưng, Tịnh"],
+        ["Giai đoạn 5", "Tuần 12 - Tuần 13", "Kiểm thử toàn diện API/UI, đẩy mã nguồn MVC chia thư mục thành viên lên GitHub và triển khai lên Cloud Server (Render/Railway).", "Báo cáo kiểm thử 14 endpoints, GitHub phân chia theo thành viên & Link Web Cloud.", "Hưng, Thịnh, Gia"],
+        ["Giai đoạn 6", "Tuần 14 - Tuần 15", "Triển khai thử nghiệm (Pilot Test) tại sân 50B Nguyễn Du, hoàn thiện báo cáo đồ án trên 100 trang và bảo vệ trước Hội đồng TS. Đặng Hùng Vĩ.", "Báo cáo Word hoàn chỉnh kèm Link Web Cloud, Slide thuyết trình PPTX.", "Cả nhóm Xu Xì Po"]
     ]
     format_general_table(doc, headers_schedule, data_schedule, [1.0, 1.2, 2.8, 2.8, 1.2])
 
@@ -649,16 +648,16 @@ def build_section_5_6_7(doc):
 
     headers_kanban = ["Mã Task", "Nội Dung Công Việc", "Người Thực Hiện", "Bắt Đầu", "Hạn Chót", "Trạng Thái", "Mức Ưu Tiên", "Kết Quả Đạt Được"]
     data_kanban = [
-        ["TSK-01", "Khảo sát thực tế cơ sở 50B Nguyễn Du", "Huyền, Trúc", "01/09/2026", "08/09/2026", "Hoàn thành", "Cao", "Biên bản khảo sát hiện trạng 4 sân."],
-        ["TSK-02", "Phân tích đối chuẩn 5 website đẹp nhất", "Tài, Huyền", "09/09/2026", "15/09/2026", "Hoàn thành", "Cao", "Bảng Benchmark matrix & bảng màu."],
-        ["TSK-03", "Thiết lập danh mục 38 thực thể hệ thống", "Trúc, Dung", "16/09/2026", "23/09/2026", "Hoàn thành", "Trung bình", "Bảng ENT-01 đến ENT-38 đầy đủ 5 cột."],
-        ["TSK-04", "Xây dựng 40 bảng đặc tả chi tiết IPO", "Trúc, Huyền", "24/09/2026", "05/10/2026", "Hoàn thành", "Rất cao", "40 bảng IPO chuẩn 7 mục bài giảng."],
-        ["TSK-05", "Thiết kế CSDL 3NF và vẽ sơ đồ ERD", "Dung, Phúc", "06/10/2026", "18/10/2026", "Hoàn thành", "Rất cao", "20 bảng Data Dictionary & ERD Image."],
-        ["TSK-06", "Thiết kế sơ đồ Workflow theo chuẩn Thầy Vĩ", "Phúc, Huyền", "19/10/2026", "26/10/2026", "Hoàn thành", "Cao", "Sơ đồ 4 hàng tuần tự & ánh xạ SQL."],
-        ["TSK-07", "Xây dựng ma trận CRUD 8 phân hệ", "Hoàng, Dung", "27/10/2026", "03/11/2026", "Hoàn thành", "Trung bình", "8 bảng CRUD chi tiết theo từng role."],
-        ["TSK-08", "Lập trình Backend & CSDL SQLite demo", "Phúc, Dung", "04/11/2026", "15/11/2026", "Hoàn thành", "Rất cao", "Hệ thống web demo chạy ổn định."],
-        ["TSK-09", "Lập trình Frontend 4 Portal người dùng", "Tài, Phúc", "16/11/2026", "25/11/2026", "Hoàn thành", "Rất cao", "Giao diện trực quan TailwindCSS."],
-        ["TSK-10", "Biên soạn báo cáo tổng hợp 100+ trang Word", "Cả nhóm", "26/11/2026", "30/11/2026", "Hoàn thành", "Rất cao", "Tài liệu Word đồ sộ đạt chuẩn mẫu."]
+        ["TSK-01", "Khảo sát thực tế cơ sở 50B Nguyễn Du", "Thịnh, Tín", "01/09/2026", "08/09/2026", "Hoàn thành", "Cao", "Biên bản khảo sát hiện trạng 4 sân."],
+        ["TSK-02", "Phân tích đối chuẩn 5 website đẹp nhất", "Gia, Thịnh", "09/09/2026", "15/09/2026", "Hoàn thành", "Cao", "Bảng Benchmark matrix & bảng màu."],
+        ["TSK-03", "Thiết lập danh mục 38 thực thể hệ thống", "Tín, Tịnh", "16/09/2026", "23/09/2026", "Hoàn thành", "Trung bình", "Bảng ENT-01 đến ENT-38 đầy đủ 5 cột."],
+        ["TSK-04", "Xây dựng 40 bảng đặc tả chi tiết IPO", "Tín, Thịnh", "24/09/2026", "05/10/2026", "Hoàn thành", "Rất cao", "40 bảng IPO chuẩn 7 mục bài giảng."],
+        ["TSK-05", "Thiết kế CSDL 3NF và vẽ sơ đồ ERD", "Tịnh, Hưng", "06/10/2026", "18/10/2026", "Hoàn thành", "Rất cao", "20 bảng Data Dictionary & ERD Image."],
+        ["TSK-06", "Thiết kế sơ đồ Workflow theo chuẩn Thầy Vĩ", "Thịnh, Tín", "19/10/2026", "26/10/2026", "Hoàn thành", "Cao", "Sơ đồ 4 hàng tuần tự & ánh xạ SQL."],
+        ["TSK-07", "Xây dựng ma trận CRUD 8 phân hệ", "Hưng, Tịnh", "27/10/2026", "03/11/2026", "Hoàn thành", "Trung bình", "8 bảng CRUD chi tiết theo từng role."],
+        ["TSK-08", "Tổ chức MVC & Lập trình các Mô đun trên GitHub", "Thịnh, Tịnh, Tín, Hưng", "04/11/2026", "20/11/2026", "Hoàn thành", "Rất cao", "Hệ thống MVC phân chia thư mục 5 thành viên."],
+        ["TSK-09", "Thiết kế Tầng View & 4 Portal + Cấu hình Cloud", "Gia, Hưng", "21/11/2026", "28/11/2026", "Hoàn thành", "Rất cao", "Giao diện TailwindCSS & cấu hình Render/Railway."],
+        ["TSK-10", "Biên soạn báo cáo tổng hợp 100+ trang Word", "Cả nhóm", "29/11/2026", "03/12/2026", "Hoàn thành", "Rất cao", "Tài liệu Word đồ sộ đạt chuẩn mẫu."]
     ]
     format_general_table(doc, headers_kanban, data_kanban, [0.7, 2.2, 1.0, 0.9, 0.9, 1.0, 0.9, 1.4])
 
@@ -670,20 +669,19 @@ def build_section_5_6_7(doc):
         "Thực hiện đúng yêu cầu của TS. Đặng Hùng Vĩ về tổ chức xây dựng dự án lập trình theo nhóm, "
         "toàn bộ ứng dụng Web Quản lý Sân Pickleball 50B Nguyễn Du được tái cấu trúc theo mô hình kiến trúc "
         "MVC (Model - View - Controller) sử dụng Flask Blueprints. Mỗi tầng kiến trúc và từng mô đun nghiệp vụ "
-        "được phân tách thành các thư mục độc lập gắn với tên thành viên phụ trách trên kho lưu trữ GitHub chính thức:\n"
+        "được phân tách thành các thư mục độc lập gắn với tên 5 thành viên phụ trách trên kho lưu trữ GitHub chính thức:\n"
         "• Đường dẫn GitHub Repository: https://github.com/tspray2904/Nh-m-Xu-X-Po"
     )
 
     headers_mvc = ["STT", "Thành Viên Phụ Trách", "Tầng MVC / Mô Đun Đảm Nhận", "Thư Mục Trên GitHub", "Các Tệp Mã Nguồn Chính"]
     data_mvc = [
-        ["1", "Phan Thị Thanh Huyền", "Controller: Quản lý & Huấn luyện viên Sân 4", "web_demo/controllers/mod_coach_manager_Huyen/", "coach_manager_controller.py, __init__.py, README.md"],
-        ["2", "Lý Thị Dung", "Model: Kết nối CSDL 3NF & Xử lý Dữ liệu", "web_demo/models/ & database/", "db_connection.py, court_booking_model.py, pos_inventory_model.py, incident_voucher_model.py, coach_audit_model.py, schema.sql, seed.sql"],
-        ["3", "Huỳnh Cát Thanh Trúc", "Controller: Bán hàng POS & Sự cố Khẩn cấp", "web_demo/controllers/mod_pos_incident_Truc/", "pos_incident_controller.py, __init__.py, README.md"],
-        ["4", "Đồng Ngọc Phúc", "Controller: Đặt sân, Timeline & Check-in QR", "web_demo/controllers/mod_booking_Phuc/", "booking_controller.py, __init__.py, README.md"],
-        ["5", "Huỳnh Anh Tài", "View: Giao diện Responsive 4 Cổng Portal", "web_demo/views/", "page_view.py, templates/index.html, README.md"],
-        ["6", "Nguyễn Đức Hoàng", "Controller: Quản trị Admin, Audit Logs & Cloud DevOps", "web_demo/controllers/mod_admin_system_Hoang/ & gốc dự án", "admin_system_controller.py, wsgi.py, Procfile, render.yaml, railway.json, requirements.txt"]
+        ["1", "Thịnh", "Controller: Đặt sân, Timeline 30 phút & Check-in QR", "web_demo/controllers/mod_booking_Thinh/ & web_demo/app.py", "booking_controller.py, __init__.py, README.md, app.py"],
+        ["2", "Tịnh", "Model: Kết nối CSDL 3NF & Xử lý Nghiệp vụ Dữ liệu", "web_demo/models/ & database/", "db_connection.py, court_booking_model.py, pos_inventory_model.py, incident_voucher_model.py, coach_audit_model.py, schema.sql, seed.sql"],
+        ["3", "Gia", "View: Giao diện Responsive 4 Cổng Portal", "web_demo/views/", "page_view.py, templates/index.html, README.md"],
+        ["4", "Tín", "Controller: Bán hàng POS Quầy & Xử lý Sự cố Khẩn cấp", "web_demo/controllers/mod_pos_incident_Tin/", "pos_incident_controller.py, __init__.py, README.md"],
+        ["5", "Hưng", "Controller: HLV Sân 4, Admin Audit & Cloud DevOps", "web_demo/controllers/mod_coach_admin_Hung/ & gốc dự án", "coach_admin_controller.py, wsgi.py, Procfile, render.yaml, railway.json, requirements.txt"]
     ]
-    format_general_table(doc, headers_mvc, data_mvc, [0.5, 1.8, 2.2, 2.3, 2.2])
+    format_general_table(doc, headers_mvc, data_mvc, [0.5, 1.4, 2.4, 2.4, 2.3])
 
     # 7.5 Triển khai Cloud Server & Link truy cập hệ thống
     add_heading_2(doc, "7.5. Triển Khai Hệ Thống Web Lên Cloud Server & Liên Kết Truy Cập")

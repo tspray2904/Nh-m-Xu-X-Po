@@ -1,6 +1,6 @@
 """
 View xử lý hiển thị giao diện HTML 4 Cổng (Khách hàng, Quầy/HLV, Quản lý, Admin)
-Phụ trách: Huỳnh Anh Tài (Frontend Lead / UI-UX Designer)
+Phụ trách: Gia (Frontend Lead / UI-UX Designer)
 """
 import os
 from flask import Blueprint, Response

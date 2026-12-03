@@ -2,7 +2,7 @@
 
 > **Đồ án môn học**: Phân tích & Thiết kế Hệ thống Thông tin  
 > **Giảng viên hướng dẫn**: TS. Đặng Hùng Vĩ  
-> **Nhóm thực hiện**: Nhóm Xu Xì Po  
+> **Nhóm thực hiện**: Nhóm Xu Xì Po (**Thịnh, Tịnh, Gia, Tín, Hưng**)  
 > **GitHub Repository**: https://github.com/tspray2904/Nh-m-Xu-X-Po  
 > **Cloud Web Link (Render/Railway)**: *[Cập nhật link sau khi Deploy bước bên dưới]*
 
@@ -10,45 +10,43 @@
 
 ## 👥 PHÂN CÔNG THÀNH VIÊN & CẤU TRÚC THƯ MỤC CHUẨN MVC TRÊN GITHUB
 
-Dự án được tổ chức theo **kiến trúc MVC (Model - View - Controller)** với Flask Blueprints, phân tách rõ ràng thư mục phụ trách cho từng thành viên trong nhóm:
+Dự án được tổ chức theo **kiến trúc MVC (Model - View - Controller)** với Flask Blueprints, phân tách rõ ràng thư mục phụ trách cho **5 thành viên** trong nhóm:
 
 | STT | Thành viên | Vai trò | Tầng MVC / Mô đun | Thư mục phụ trách trên GitHub |
 | :---: | :--- | :--- | :--- | :--- |
-| **1** | **Phan Thị Thanh Huyền** | Nhóm trưởng / PM | Controller: HLV Sân 4 & Quản lý | [`web_demo/controllers/mod_coach_manager_Huyen/`](web_demo/controllers/mod_coach_manager_Huyen/) |
-| **2** | **Lý Thị Dung** | Data Architect | Model & CSDL 3NF (20 bảng) | [`web_demo/models/`](web_demo/models/) & [`database/`](database/) |
-| **3** | **Huỳnh Cát Thanh Trúc** | Senior BA | Controller: Bán hàng POS & Sự cố | [`web_demo/controllers/mod_pos_incident_Truc/`](web_demo/controllers/mod_pos_incident_Truc/) |
-| **4** | **Đồng Ngọc Phúc** | Backend Lead | Controller: Đặt sân, Lịch & Check-in | [`web_demo/controllers/mod_booking_Phuc/`](web_demo/controllers/mod_booking_Phuc/) |
-| **5** | **Huỳnh Anh Tài** | Frontend Lead | View: Giao diện 4 Cổng Portal | [`web_demo/views/`](web_demo/views/) |
-| **6** | **Nguyễn Đức Hoàng** | QA-QC & DevOps | Controller: Admin, Audit & Cloud Deploy | [`web_demo/controllers/mod_admin_system_Hoang/`](web_demo/controllers/mod_admin_system_Hoang/) & cấu hình gốc |
+| **1** | **Thịnh** | Nhóm trưởng / Backend & Kiến trúc | Controller: Đặt sân, Timeline & Check-in QR | [`web_demo/controllers/mod_booking_Thinh/`](web_demo/controllers/mod_booking_Thinh/) & [`web_demo/app.py`](web_demo/app.py) |
+| **2** | **Tịnh** | Data Architect / CSDL 3NF | Model & CSDL 3NF (20 bảng) | [`web_demo/models/`](web_demo/models/) & [`database/`](database/) |
+| **3** | **Gia** | Frontend Lead / UI-UX Designer | View: Giao diện 4 Cổng Portal | [`web_demo/views/`](web_demo/views/) |
+| **4** | **Tín** | Senior BA / Nghiệp vụ POS & Sự cố | Controller: Bán hàng POS & Khóa sân Sự cố | [`web_demo/controllers/mod_pos_incident_Tin/`](web_demo/controllers/mod_pos_incident_Tin/) |
+| **5** | **Hưng** | QA-QC, Admin & Cloud DevOps | Controller: HLV Sân 4, Admin Audit & Cloud Deploy | [`web_demo/controllers/mod_coach_admin_Hung/`](web_demo/controllers/mod_coach_admin_Hung/) & cấu hình Cloud gốc |
 
 ### Cây thư mục dự án chuẩn MVC:
 ```text
-├── wsgi.py                                # Entry point WSGI (Gunicorn) cho Cloud Server
-├── Procfile                               # Lệnh chạy Production cho Render / Railway / Koyeb
-├── render.yaml                            # Blueprint tự động deploy lên Render.com
-├── railway.json                           # Cấu hình deploy lên Railway.app
-├── requirements.txt                       # Flask, Gunicorn
-├── runtime.txt                            # Python 3.11.9
+├── wsgi.py                                # [Hưng] Entry point WSGI (Gunicorn) cho Cloud Server
+├── Procfile                               # [Hưng] Lệnh chạy Production cho Render / Railway / Koyeb
+├── render.yaml                            # [Hưng] Blueprint tự động deploy lên Render.com
+├── railway.json                           # [Hưng] Cấu hình deploy lên Railway.app
+├── requirements.txt                       # [Hưng] Flask, Gunicorn
+├── runtime.txt                            # [Hưng] Python 3.11.9
 ├── Bao_Cao_He_Thong_Pickleball_50B_Nguyen_Du.docx
 ├── Quan_Ly_San_Pickleball_Updated.pptx
-├── database/                              # [Lý Thị Dung] schema.sql, seed.sql, pickleball_demo.db
+├── database/                              # [Tịnh] schema.sql, seed.sql, pickleball_demo.db
 └── web_demo/
-    ├── app.py                             # App Factory MVC (đăng ký View + 4 Module Controllers)
+    ├── app.py                             # [Thịnh] App Factory MVC (đăng ký View + 3 Module Controllers)
     ├── pickleball_demo.db                 # CSDL SQLite tích hợp sẵn dữ liệu chuẩn 3NF
-    ├── models/                            # [TẦNG MODEL - Lý Thị Dung]
+    ├── models/                            # [TẦNG MODEL - Tịnh]
     │   ├── db_connection.py
     │   ├── court_booking_model.py
     │   ├── pos_inventory_model.py
     │   ├── incident_voucher_model.py
     │   └── coach_audit_model.py
-    ├── views/                             # [TẦNG VIEW - Huỳnh Anh Tài]
+    ├── views/                             # [TẦNG VIEW - Gia]
     │   ├── page_view.py
     │   └── templates/index.html
     └── controllers/                       # [TẦNG CONTROLLER - Chia theo Thành viên]
-        ├── mod_booking_Phuc/              # [Đồng Ngọc Phúc] Đặt sân, Timeline & Check-in
-        ├── mod_pos_incident_Truc/         # [Huỳnh Cát Thanh Trúc] POS Quầy & Sự cố Khẩn cấp
-        ├── mod_coach_manager_Huyen/       # [Phan Thị Thanh Huyền] HLV Sân 4 & Quản lý
-        └── mod_admin_system_Hoang/        # [Nguyễn Đức Hoàng] Admin, Backup & Healthcheck
+        ├── mod_booking_Thinh/             # [Thịnh] Đặt sân, Timeline & Check-in QR
+        ├── mod_pos_incident_Tin/          # [Tín] POS Quầy & Sự cố Khẩn cấp
+        └── mod_coach_admin_Hung/          # [Hưng] HLV Sân 4, Admin Backup & Healthcheck
 ```
 
 ---
@@ -59,9 +57,9 @@ Dự án sử dụng **SQLite (`web_demo/pickleball_demo.db`)** kèm cơ chế t
 
 ### Cách deploy nhanh nhất lên Render.com (Miễn phí - Tự động kết nối GitHub):
 1. Truy cập [https://dashboard.render.com](https://dashboard.render.com) và đăng nhập bằng tài khoản **GitHub** của bạn.
-2. Chọn **New +** $\rightarrow$ **Web Service** (hoặc **Blueprint** nếu muốn dùng file `render.yaml` có sẵn).
+2. Chọn **New +** $\rightarrow$ **Web Service** (hoặc **Blueprint** dùng file `render.yaml` có sẵn).
 3. Chọn kết nối tới repository **`tspray2904/Nh-m-Xu-X-Po`**.
-4. Điền các thông số cấu hình (hoặc kiểm tra Render tự nhận diện):
+4. Các thông số cấu hình:
    - **Runtime**: `Python 3`
    - **Build Command**: `pip install -r requirements.txt`
    - **Start Command**: `gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2 --threads 4`
@@ -70,8 +68,8 @@ Dự án sử dụng **SQLite (`web_demo/pickleball_demo.db`)** kèm cơ chế t
 5. Bấm **Deploy Web Service**. Sau ~2 phút, Render sẽ cấp đường link online dạng `https://pickleball-50b-nguyen-du.onrender.com` để gửi cho Thầy Vĩ và dán vào Báo cáo cuối kỳ!
 
 > **Lưu ý về CSDL SQLite trên Cloud:**
-> - Trên **Render Free**, file `web_demo/pickleball_demo.db` có sẵn đầy đủ dữ liệu mẫu sẽ chạy ngay lập tức; khi server ngủ đông và khởi động lại, DB tự quay về dữ liệu chuẩn ban đầu (rất thuận tiện khi giảng viên test lại kịch bản nhiều lần).
-> - Nếu muốn **lưu dữ liệu vĩnh viễn** qua mọi lần restart, chỉ cần triển khai trên **Railway** (gắn Volume `/data` và đặt biến môi trường `SQLITE_DB_PATH=/data/pickleball_demo.db` — code trong `models/db_connection.py` đã hỗ trợ sẵn biến này!).
+> - Trên **Render Free**, file `web_demo/pickleball_demo.db` có sẵn đầy đủ dữ liệu mẫu sẽ chạy ngay lập tức; khi server ngủ đông và khởi động lại, DB tự quay về dữ liệu chuẩn ban đầu (thuận tiện khi giảng viên test lại kịch bản nhiều lần).
+> - Nếu muốn **lưu dữ liệu vĩnh viễn** qua mọi lần restart, có thể triển khai trên **Railway** (gắn Volume `/data` và đặt biến môi trường `SQLITE_DB_PATH=/data/pickleball_demo.db` — code trong `models/db_connection.py` đã hỗ trợ sẵn biến này).
 
 ---
 
@@ -98,4 +96,4 @@ Truy cập trình duyệt tại: **http://127.0.0.1:5000**
 | **4** | **Sơ đồ ERD chuẩn 3NF** | [`erd_diagram.png`](erd_diagram.png) | 20 bảng thực thể, 30+ quan hệ 1–N, N–M và 1–1 toàn vẹn. |
 
 ---
-*Bản quyền đồ án thuộc về Nhóm Xu Xì Po - Khoa Toán - Tin, Trường Đại học Sư phạm – Đại học Đà Nẵng (2026).*
+*Bản quyền đồ án thuộc về Nhóm Xu Xì Po (Thịnh, Tịnh, Gia, Tín, Hưng) - Khoa Toán - Tin, Trường Đại học Sư phạm – Đại học Đà Nẵng (2026).*

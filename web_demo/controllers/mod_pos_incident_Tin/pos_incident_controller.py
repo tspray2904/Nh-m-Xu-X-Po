@@ -1,6 +1,6 @@
 """
 Controller Mô đun Bán Hàng POS Quầy & Xử Lý Sự Cố Sân Khẩn Cấp
-Thành viên phụ trách: Huỳnh Cát Thanh Trúc (Senior Business Analyst - BA)
+Thành viên phụ trách: Tín (Business Analyst & Nghiệp vụ Quầy/Sự cố)
 """
 from flask import Blueprint, request, jsonify
 from models.pos_inventory_model import PosInventoryModel

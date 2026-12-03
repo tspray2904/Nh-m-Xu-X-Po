@@ -1,6 +1,6 @@
 """
 Model tổng hợp Trạng thái Toàn hệ thống, Huấn luyện viên Sân 4 & Quản trị Audit/Backup
-Phụ trách: Lý Thị Dung (Data Architect / Database Specialist)
+Phụ trách: Tịnh (Data Architect / Thiết kế & Vận hành CSDL 3NF)
 """
 from datetime import datetime
 from .db_connection import get_db, log_audit

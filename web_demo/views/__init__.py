@@ -1,6 +1,6 @@
 """
 Tầng View - MVC Architecture
-Phụ trách: Huỳnh Anh Tài (Frontend Lead / UI-UX Designer)
+Phụ trách: Gia (Frontend Lead / UI-UX Designer)
 """
 from .page_view import page_bp
 

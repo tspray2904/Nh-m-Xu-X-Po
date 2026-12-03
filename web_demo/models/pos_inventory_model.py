@@ -1,6 +1,6 @@
 """
 Model xử lý Bán hàng POS tại Quầy & Quản lý Tồn kho (POS & Inventory Model)
-Phụ trách: Lý Thị Dung (Data Architect / Database Specialist)
+Phụ trách: Tịnh (Data Architect / Thiết kế & Vận hành CSDL 3NF)
 """
 from .db_connection import get_db, log_audit
 

@@ -1,6 +1,6 @@
 """
 Quản lý kết nối Cơ sở dữ liệu (SQLite / Cloud DB Ready)
-Phụ trách: Lý Thị Dung (Data Architect / Database Specialist)
+Phụ trách: Tịnh (Data Architect / Thiết kế & Vận hành CSDL 3NF)
 """
 import os
 import shutil

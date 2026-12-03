@@ -1,6 +1,6 @@
 """
 Controller Mô đun Đặt Sân, Timeline Trạng Thái & Check-in
-Thành viên phụ trách: Đồng Ngọc Phúc (Backend Engineer / Integration Lead)
+Thành viên phụ trách: Thịnh (Nhóm trưởng / Backend & Kiến trúc hệ thống)
 """
 from datetime import datetime
 from flask import Blueprint, request, jsonify
