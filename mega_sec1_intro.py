@@ -48,7 +48,7 @@ def build_section_1(doc):
     p_space.paragraph_format.space_before = Pt(50)
 
     # Info table on cover
-    info_tbl = doc.add_table(rows=6, cols=2)
+    info_tbl = doc.add_table(rows=7, cols=2)
     info_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     info_data = [
         ("Giảng viên hướng dẫn:", "TS. Đặng Hùng Vĩ"),
@@ -58,9 +58,10 @@ def build_section_1(doc):
                                       "Võ Thanh Hoàng Gia – 24CNTT2 (24/09/2006)\n"
                                       "Nguyễn Quốc Tín – 24CNTT1 (08/08/2006)\n"
                                       "Phạm Quốc Hưng – 24CNTT1 (03/03/2006)"),
+        ("Kho mã nguồn GitHub (MVC):", "https://github.com/tspray2904/Nh-m-Xu-X-Po"),
+        ("Link Web Cloud (Online):", "https://pickleball-50b-nguyen-du.onrender.com"),
         ("Lớp học phần:", "Phân tích Hệ thống Thông tin"),
-        ("Khóa học:", "2024 - 2028 (Học kỳ 1 năm học 2026 - 2027)"),
-        ("Thời gian & Địa điểm:", "Đà Nẵng, Tháng 11 Năm 2026")
+        ("Khóa học & Thời gian:", "2024 - 2028 (Học kỳ 1 năm học 2026 - 2027) – Đà Nẵng, 12/2026")
     ]
     for r_idx, (k, v) in enumerate(info_data):
         row = info_tbl.rows[r_idx]

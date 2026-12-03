@@ -696,10 +696,10 @@ def build_section_5_6_7(doc):
 
     add_callout(
         doc,
-        "• Kho mã nguồn GitHub (MVC + Thư mục thành viên): https://github.com/tspray2904/Nh-m-Xu-X-Po\n"
-        "• Nền tảng Cloud Server lựa chọn: Render.com (hoặc Railway.app) kết nối tự động Auto-Deploy từ nhánh main trên GitHub.\n"
-        "• Đường dẫn Web Online cho Giảng viên truy cập: [https://pickleball-50b-nguyen-du.onrender.com — CẬP NHẬT LINK CHÍNH THỨC SAU KHI BẤM DEPLOY TRÊN RENDER]\n"
-        "• Endpoint kiểm tra trạng thái hệ thống (Healthcheck): /health (HTTP 200 OK).",
+        "• Kho mã nguồn GitHub (MVC + Thư mục 5 thành viên): https://github.com/tspray2904/Nh-m-Xu-X-Po\n"
+        "• Nền tảng Cloud Server lựa chọn: Render.com kết nối tự động Auto-Deploy từ nhánh main trên GitHub (hỗ trợ sẵn SQLite tích hợp dữ liệu chuẩn 3NF).\n"
+        "• Đường dẫn Web Online chính thức cho Giảng viên truy cập: https://pickleball-50b-nguyen-du.onrender.com\n"
+        "• Endpoint kiểm tra trạng thái hệ thống (Healthcheck): https://pickleball-50b-nguyen-du.onrender.com/health (HTTP 200 OK).",
         title="THÔNG TIN TRUY CẬP GITHUB & CLOUD SERVER HỆ THỐNG (NHÓM XU XÌ PO)",
         hex_bg="ECFDF5", hex_border="10B981"
     )

@@ -4,7 +4,8 @@
 > **Giảng viên hướng dẫn**: TS. Đặng Hùng Vĩ  
 > **Nhóm thực hiện**: Nhóm Xu Xì Po  
 > **GitHub Repository**: https://github.com/tspray2904/Nh-m-Xu-X-Po  
-> **Cloud Web Link (Render/Railway)**: *[Cập nhật link sau khi Deploy bước bên dưới]*
+> **Cloud Web Link (Render - Live)**: **https://pickleball-50b-nguyen-du.onrender.com**  
+> **Cloud Healthcheck**: https://pickleball-50b-nguyen-du.onrender.com/health
 
 ---
 
