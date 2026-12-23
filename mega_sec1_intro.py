@@ -95,11 +95,11 @@ def build_section_1(doc):
         ("Học phần:", "Phân tích Hệ thống Thông tin"),
         ("Giảng viên hướng dẫn:", "TS. Đặng Hùng Vĩ"),
         ("Nhóm thực hiện:", "Nhóm Xu Xì Po"),
-        ("Sinh viên thực hiện:", "Trương Gia Thịnh (Nhóm trưởng) – 24CNTT2 (29/04/2006)\n"
-                                "Lê Xuân Quốc Tịnh – 24CNTT2 (09/07/2006)\n"
-                                "Võ Thanh Hoàng Gia – 24CNTT2 (24/09/2006)\n"
-                                "Nguyễn Quốc Tín – 24CNTT1 (08/08/2006)\n"
-                                "Phạm Quốc Hưng – 24CNTT1 (03/03/2006)"),
+        ("Sinh viên thực hiện:", "Trương Gia Thịnh (Nhóm trưởng) – 24CNTT2 (29/04/2006) – Đóng góp: 30%\n"
+                                "Lê Xuân Quốc Tịnh – 24CNTT2 (09/07/2006) – Đóng góp: 20%\n"
+                                "Võ Thanh Hoàng Gia – 24CNTT2 (24/09/2006) – Đóng góp: 20%\n"
+                                "Nguyễn Quốc Tín – 24CNTT1 (08/08/2006) – Đóng góp: 20%\n"
+                                "Phạm Quốc Hưng – 24CNTT1 (03/03/2006) – Đóng góp: 10%"),
         ("Kho mã nguồn GitHub:", "https://github.com/tspray2904/Nh-m-Xu-X-Po"),
         ("Link Web Cloud (Online):", "https://pickleball-50b-nguyen-du.onrender.com"),
     ]

@@ -100,17 +100,17 @@ def build_guide():
 
     add_heading_2(doc, "1.2. Bảng Phân Công Thuyết Trình Theo Đúng Thứ Tự 4 Bước (~12 Phút)")
 
-    headers_plan = ["Thứ Tự", "Thành Viên", "Lớp / Ngày Sinh", "Thư Mục Code Sở Hữu", "Nhiệm Vụ Khi Báo Cáo (Đúng Trình Tự 4 Phần)", "Thời Lượng"]
+    headers_plan = ["Thứ Tự", "Thành Viên", "Lớp / Đóng Góp", "Thư Mục Code Sở Hữu", "Nhiệm Vụ Khi Báo Cáo (Đúng Trình Tự 4 Phần)", "Thời Lượng"]
     data_plan = [
-        ["Người 1", "Trương Gia Thịnh\n(Nhóm trưởng)", "24CNTT2\n29-04-2006", "controllers/mod_booking_Thinh/\n& web_demo/app.py",
+        ["Người 1", "Trương Gia Thịnh\n(Nhóm trưởng)", "24CNTT2\n29-04-2006\n(30%)", "controllers/mod_booking_Thinh/\n& web_demo/app.py",
          "• Mở đầu, giới thiệu đề tài & link Web Cloud.\n• PHẦN 1: Điểm qua 5 Phân hệ (Portals [A]→[E]).\n• PHẦN 3 (MVC): Giải thích App Factory & mod_booking_Thinh.\n• PHẦN 4 (Demo Bước 1): Đặt sân ở Cổng [A] + thử chặn Sân 4.", "~2.5 phút"],
-        ["Người 2", "Võ Thanh Hoàng Gia", "24CNTT2\n24-09-2006", "web_demo/views/",
+        ["Người 2", "Võ Thanh Hoàng Gia", "24CNTT2\n24-09-2006\n(20%)", "web_demo/views/",
          "• PHẦN 2 (Chức năng): Trình bày chi tiết 6 tab của Cổng [A] Khách Hàng & lưới lịch 30 phút (Trống/Đặt/HLV/Khóa).\n• PHẦN 3 (Mô đun): Giải thích Tầng View (page_view.py, index.html, Vue3/Tailwind & 5 website benchmark).", "~2.0 phút"],
-        ["Người 3", "Lê Xuân Quốc Tịnh", "24CNTT2\n09-07-2006", "web_demo/models/\n& database/",
+        ["Người 3", "Lê Xuân Quốc Tịnh", "24CNTT2\n09-07-2006\n(20%)", "web_demo/models/\n& database/",
          "• PHẦN 3 (Mô đun CSDL): Giải thích 5 file tầng Model & 20 bảng SQLite 3NF (nhấn mạnh bookings, booking_slots, products, facility_incidents, audit_logs), công thức tính tiền 30p & chống trùng giờ.", "~2.5 phút"],
-        ["Người 4", "Nguyễn Quốc Tín", "24CNTT1\n08-08-2006", "controllers/mod_pos_incident_Tin/",
+        ["Người 4", "Nguyễn Quốc Tín", "24CNTT1\n08-08-2006\n(20%)", "controllers/mod_pos_incident_Tin/",
          "• PHẦN 2 (Chức năng): Giải thích các chức năng Cổng [B] Vận Hành & Cổng [D] Quản Lý.\n• PHẦN 3 (Mô đun): Giải thích mod_pos_incident_Tin.\n• PHẦN 4 (Demo Bước 2 & 3): Check-in QR, bán POS trừ kho, Khóa sự cố 30s ở [B] → Mở lại ở [D].", "~2.5 phút"],
-        ["Người 5", "Phạm Quốc Hưng", "24CNTT1\n03-03-2006", "controllers/mod_coach_admin_Hung/\n& cấu hình Cloud",
+        ["Người 5", "Phạm Quốc Hưng", "24CNTT1\n03-03-2006\n(10%)", "controllers/mod_coach_admin_Hung/\n& cấu hình Cloud",
          "• PHẦN 2 (Chức năng): Trình bày Cổng [C] HLV Sân 4 & Cổng [E] Admin (Least Privilege).\n• PHẦN 3 (Mô đun & Cloud): Giải thích mod_coach_admin_Hung + Render Auto-Deploy.\n• PHẦN 4 (Demo Bước 4 & 5): Xác nhận/Hủy lịch HLV ở [C] → Kiểm tra Audit Logs & Backup DB ở [E].", "~2.5 phút"],
     ]
     format_general_table(doc, headers_plan, data_plan, [0.7, 1.35, 0.95, 1.5, 2.55, 0.75], align_center_cols=[0, 2, 5])

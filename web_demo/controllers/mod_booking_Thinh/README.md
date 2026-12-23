@@ -1,6 +1,6 @@
 # MÔ ĐUN ĐẶT SÂN TRỰC TUYẾN, TIMELINE & CHECK-IN QR
 
-* **Thành viên phụ trách**: **Trương Gia Thịnh** (Lớp: 24CNTT2 — Ngày sinh: 29/04/2006)
+* **Thành viên phụ trách**: **Trương Gia Thịnh** (Lớp: 24CNTT2 — Ngày sinh: 29/04/2006 — Tỷ lệ đóng góp: **30%**)
 * **Vai trò**: Nhóm trưởng / Backend & Kiến trúc hệ thống
 * **Các API & Nghiệp vụ đảm nhận**:
   - `GET /api/state`: Đồng bộ trạng thái toàn bộ 4 sân, đơn đặt, thành viên VIP, voucher.

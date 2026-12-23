@@ -1,6 +1,6 @@
 # MÔ ĐUN HUẤN LUYỆN VIÊN SÂN 4, QUẢN TRỊ ADMIN & CLOUD DEVOPS
 
-* **Thành viên phụ trách**: **Phạm Quốc Hưng** (Lớp: 24CNTT1 — Ngày sinh: 03/03/2006)
+* **Thành viên phụ trách**: **Phạm Quốc Hưng** (Lớp: 24CNTT1 — Ngày sinh: 03/03/2006 — Tỷ lệ đóng góp: **10%**)
 * **Vai trò**: QA-QC Lead / Quản trị Admin & Triển khai Cloud Server
 * **Các API & Nghiệp vụ đảm nhận**:
   - `POST /api/coach/complete-session`: Xác nhận hoàn thành buổi dạy Sân 4, ghi nhận giờ công và thù lao huấn luyện viên.

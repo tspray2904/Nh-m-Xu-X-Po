@@ -154,13 +154,13 @@ def build_slides():
     # Team card + Links card
     add_card(s1, Inches(0.85), Inches(3.25), Inches(6.3), Inches(3.35), bg=SLATE, border=RGBColor(51, 65, 85))
     add_bullets(s1, Inches(1.1), Inches(3.45), Inches(5.8), Inches(3.0), [
-        "THÀNH VIÊN NHÓM XU XÌ PO (5 THÀNH VIÊN):",
-        "1. Trương Gia Thịnh (24CNTT2 - 29/04/2006): Nhóm trưởng, Đặt sân & Check-in",
-        "2. Lê Xuân Quốc Tịnh (24CNTT2 - 09/07/2006): Tầng Model & CSDL 3NF",
-        "3. Võ Thanh Hoàng Gia (24CNTT2 - 24/09/2006): Tầng View & UI/UX 5 Portals",
-        "4. Nguyễn Quốc Tín (24CNTT1 - 08/08/2006): Nghiệp vụ POS & Khóa Sự cố",
-        "5. Phạm Quốc Hưng (24CNTT1 - 03/03/2006): HLV Sân 4, Admin & Cloud DevOps",
-    ], font_size=12.5, color=WHITE)
+        "THÀNH VIÊN NHÓM XU XÌ PO (5 THÀNH VIÊN — 100%):",
+        "1. Trương Gia Thịnh (24CNTT2 - 29/04/2006) [30%]: Nhóm trưởng, Đặt sân & Check-in",
+        "2. Lê Xuân Quốc Tịnh (24CNTT2 - 09/07/2006) [20%]: Tầng Model & CSDL 3NF",
+        "3. Võ Thanh Hoàng Gia (24CNTT2 - 24/09/2006) [20%]: Tầng View & UI/UX 5 Portals",
+        "4. Nguyễn Quốc Tín (24CNTT1 - 08/08/2006) [20%]: Nghiệp vụ POS & Khóa Sự cố",
+        "5. Phạm Quốc Hưng (24CNTT1 - 03/03/2006) [10%]: HLV Sân 4, Admin & Cloud DevOps",
+    ], font_size=12, color=WHITE)
 
     add_card(s1, Inches(7.45), Inches(3.25), Inches(5.0), Inches(3.35), bg=RGBColor(12, 74, 110), border=BLUE)
     add_bullets(s1, Inches(7.7), Inches(3.45), Inches(4.5), Inches(3.0), [
@@ -496,15 +496,15 @@ def build_slides():
     add_header(s11, "ĐIỀU PHỐI NHÓM BẢO VỆ", "PHÂN CÔNG THUYẾT TRÌNH CHO 5 THÀNH VIÊN NHÓM XU XÌ PO (~12 PHÚT)")
 
     speakers = [
-        ("1. TRƯƠNG GIA THỊNH (24CNTT2)", "~2.5 phút", "Mở đầu + Phần 1 (5 Phân hệ) + Mô đun Booking & App Factory",
+        ("1. TRƯƠNG GIA THỊNH (24CNTT2 - 30%)", "~2.5 phút", "Mở đầu + Phần 1 (5 Phân hệ) + Mô đun Booking & App Factory",
          "Giới thiệu bài toán 50B Nguyễn Du, điểm qua 5 Portals trên web, trình bày mod_booking_Thinh & Demo Bước 1 (Đặt sân + Sân 4 chặn khách lẻ).", BLUE, BLUE_BG),
-        ("2. VÕ THANH HOÀNG GIA (24CNTT2)", "~2.0 phút", "Phần 2 (Chức năng Cổng A & Giao diện 5 Portals) + Tầng View",
+        ("2. VÕ THANH HOÀNG GIA (24CNTT2 - 20%)", "~2.0 phút", "Phần 2 (Chức năng Cổng A & Giao diện 5 Portals) + Tầng View",
          "Trình bày 6 tab chức năng Cổng [A], lưới 30 phút đổi màu realtime, thiết kế Responsive Vue3/Tailwind tại web_demo/views/.", PURPLE, PURPLE_BG),
-        ("3. LÊ XUÂN QUỐC TỊNH (24CNTT2)", "~2.5 phút", "Phần 3 (Tầng Model & CSDL 20 bảng 3NF)",
+        ("3. LÊ XUÂN QUỐC TỊNH (24CNTT2 - 20%)", "~2.5 phút", "Phần 3 (Tầng Model & CSDL 20 bảng 3NF)",
          "Giải thích 5 file trong web_demo/models/, cấu trúc bảng bookings, booking_slots, products, audit_logs và cơ chế tính tiền + chống trùng slot.", GREEN, GREEN_BG),
-        ("4. NGUYỄN QUỐC TÍN (24CNTT1)", "~2.5 phút", "Phần 2 & 4 (Cổng B & D: POS, Sự cố Khẩn cấp & Nghiệm thu)",
+        ("4. NGUYỄN QUỐC TÍN (24CNTT1 - 20%)", "~2.5 phút", "Phần 2 & 4 (Cổng B & D: POS, Sự cố Khẩn cấp & Nghiệm thu)",
          "Trình bày mod_pos_incident_Tin và thao tác trực tiếp Bước 2 & Bước 3 (Check-in, bán POS trừ tồn kho, Khóa sân 30s → Quản lý mở lại).", AMBER, AMBER_BG),
-        ("5. PHẠM QUỐC HƯNG (24CNTT1)", "~2.5 phút", "Phần 2, 3 & 4 (Cổng C & E: HLV Sân 4, Admin, Cloud & Audit)",
+        ("5. PHẠM QUỐC HƯNG (24CNTT1 - 10%)", "~2.5 phút", "Phần 2, 3 & 4 (Cổng C & E: HLV Sân 4, Admin, Cloud & Audit)",
          "Trình bày mod_coach_admin_Hung + cấu hình Render Cloud, thao tác Bước 4 (HLV Sân 4) & Bước 5 (Audit Logs Realtime + Backup DB) và kết luận.", RED, RED_BG),
     ]
     for i, (name, dur, topic, detail, c, bgc) in enumerate(speakers):

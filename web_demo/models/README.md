@@ -1,6 +1,6 @@
 # TẦNG MODEL — QUẢN LÝ DỮ LIỆU & NGHIỆP VỤ CSDL (3NF)
 
-* **Thành viên phụ trách**: **Lê Xuân Quốc Tịnh** (Lớp: 24CNTT2 — Ngày sinh: 09/07/2006)
+* **Thành viên phụ trách**: **Lê Xuân Quốc Tịnh** (Lớp: 24CNTT2 — Ngày sinh: 09/07/2006 — Tỷ lệ đóng góp: **20%**)
 * **Vai trò**: Data Architect / Thiết kế Cơ sở dữ liệu 3NF
 * **Phạm vi mã nguồn**:
   - `db_connection.py`: Kết nối CSDL SQLite, tự động khởi tạo schema/seed trên Cloud Server, ghi nhật ký `audit_logs`.
