@@ -26,21 +26,21 @@ def main():
 
     doc = Document()
 
-    # 1. Page Setup: Standard A4 with 1 inch (2.54cm) margins
+    # 1. Page Setup: Standard A4 UED margins (Top/Bot 2.5cm, Left 3.0cm, Right 2.0cm)
     for section in doc.sections:
-        section.top_margin = Inches(1.0)
-        section.bottom_margin = Inches(1.0)
-        section.left_margin = Inches(1.0)
-        section.right_margin = Inches(1.0)
+        section.top_margin = Inches(0.98)
+        section.bottom_margin = Inches(0.98)
+        section.left_margin = Inches(1.18)
+        section.right_margin = Inches(0.79)
         section.page_width = Inches(8.27)
         section.page_height = Inches(11.69)
 
-    # 2. Configure Default Styles
+    # 2. Configure Default Styles: Times New Roman, Black (#000000)
     normal_style = doc.styles['Normal']
     normal_style.font.name = 'Times New Roman'
     normal_style.font.size = Pt(12)
-    normal_style.font.color.rgb = RGBColor(15, 23, 42)
-    normal_style.paragraph_format.line_spacing = 1.15
+    normal_style.font.color.rgb = RGBColor(0, 0, 0)
+    normal_style.paragraph_format.line_spacing = 1.2
     normal_style.paragraph_format.space_after = Pt(4)
 
     # 3. Assemble all 7 sections sequentially

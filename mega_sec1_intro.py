@@ -8,79 +8,142 @@ import os
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.section import WD_SECTION
 from report_helpers import (
-    format_general_table, add_heading_1, add_heading_2, 
-    add_heading_3, add_body_p, add_callout, add_image_with_caption
+    format_general_table, add_heading_1, add_heading_2,
+    add_heading_3, add_body_p, add_callout, add_image_with_caption,
+    add_double_page_border, remove_page_border, add_footer_page_number,
+    remove_table_borders, set_cell_margins, BLACK
 )
 
 OUTPUT_DIR = r"C:\Users\thinht.PC00\.gemini\antigravity\scratch\pickleball_presentation"
 
 def build_section_1(doc):
     # --------------------------------------------------------------------------
-    # TRANG BÌA (COVER PAGE)
+    # TRANG BÌA CHUẨN UED (CÓ LOGO UED, KHUNG VIỀN ĐÔI & CHỮ ĐEN TIMES NEW ROMAN)
     # --------------------------------------------------------------------------
+    cover_sec = doc.sections[0]
+    add_double_page_border(cover_sec)
+
     p_uni = doc.add_paragraph()
     p_uni.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r_uni = p_uni.add_run("TRƯỜNG ĐẠI HỌC SƯ PHẠM – ĐẠI HỌC ĐÀ NẴNG\nKHOA TOÁN – TIN\n-----***-----\n\n")
-    r_uni.bold = True
-    r_uni.font.name = "Arial"
-    r_uni.font.size = Pt(13)
-    r_uni.font.color.rgb = RGBColor(15, 23, 42)
+    p_uni.paragraph_format.space_before = Pt(4)
+    p_uni.paragraph_format.space_after = Pt(2)
+    for line, sz in [("ĐẠI HỌC ĐÀ NẴNG\n", 14), ("TRƯỜNG ĐẠI HỌC SƯ PHẠM\n", 14), ("KHOA TOÁN – TIN", 15)]:
+        r_u = p_uni.add_run(line)
+        r_u.bold = True
+        r_u.font.name = "Times New Roman"
+        r_u.font.size = Pt(sz)
+        r_u.font.color.rgb = BLACK
+
+    p_sep = doc.add_paragraph()
+    p_sep.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_sep.paragraph_format.space_after = Pt(8)
+    r_sep = p_sep.add_run("-----oOo-----")
+    r_sep.bold = True
+    r_sep.font.name = "Times New Roman"
+    r_sep.font.size = Pt(13)
+    r_sep.font.color.rgb = BLACK
+
+    # Logo UED (kích thước 1.35 x 1.35 inches căn giữa trang bìa chuẩn UED)
+    logo_path = os.path.join(OUTPUT_DIR, "logoUED.png")
+    if os.path.exists(logo_path):
+        p_logo = doc.add_paragraph()
+        p_logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_logo.paragraph_format.space_before = Pt(2)
+        p_logo.paragraph_format.space_after = Pt(12)
+        p_logo.add_run().add_picture(logo_path, width=Inches(1.35))
 
     p_sub_title = doc.add_paragraph()
     p_sub_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r_sub = p_sub_title.add_run("BÁO CÁO MÔN HỌC: PHÂN TÍCH HỆ THỐNG THÔNG TIN\n\n")
-    r_sub.font.name = "Arial"
-    r_sub.font.size = Pt(14)
-    r_sub.bold = True
-    r_sub.font.color.rgb = RGBColor(2, 132, 199)
+    p_sub_title.paragraph_format.space_after = Pt(10)
+    r_sub1 = p_sub_title.add_run("BÁO CÁO KẾT THÚC HỌC PHẦN\n")
+    r_sub1.font.name = "Times New Roman"
+    r_sub1.font.size = Pt(16)
+    r_sub1.bold = True
+    r_sub1.font.color.rgb = BLACK
+
+    r_sub2 = p_sub_title.add_run("PHÂN TÍCH HỆ THỐNG THÔNG TIN")
+    r_sub2.font.name = "Times New Roman"
+    r_sub2.font.size = Pt(18)
+    r_sub2.bold = True
+    r_sub2.font.color.rgb = BLACK
 
     p_main_title = doc.add_paragraph()
     p_main_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_main_title.paragraph_format.space_after = Pt(24)
-    r_main = p_main_title.add_run("ĐỀ TÀI:\nXÂY DỰNG HỆ THỐNG QUẢN LÝ VÀ KINH DOANH\nSÂN PICKLEBALL 50B NGUYỄN DU")
-    r_main.font.name = "Arial"
-    r_main.font.size = Pt(19)
+    p_main_title.paragraph_format.space_before = Pt(4)
+    p_main_title.paragraph_format.space_after = Pt(14)
+    r_dt = p_main_title.add_run("ĐỀ TÀI:\n")
+    r_dt.font.name = "Times New Roman"
+    r_dt.font.size = Pt(14)
+    r_dt.bold = True
+    r_dt.font.color.rgb = BLACK
+
+    r_main = p_main_title.add_run("XÂY DỰNG HỆ THỐNG QUẢN LÝ VÀ KINH DOANH\nSÂN PICKLEBALL 50B NGUYỄN DU")
+    r_main.font.name = "Times New Roman"
+    r_main.font.size = Pt(16)
     r_main.bold = True
-    r_main.font.color.rgb = RGBColor(15, 23, 42)
+    r_main.font.color.rgb = BLACK
 
-    p_space = doc.add_paragraph()
-    p_space.paragraph_format.space_before = Pt(50)
-
-    # Info table on cover
+    # Bảng thông tin không viền chuẩn UED
     info_tbl = doc.add_table(rows=7, cols=2)
     info_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    info_tbl.autofit = False
+    remove_table_borders(info_tbl)
     info_data = [
+        ("Ngành:", "Công nghệ thông tin"),
+        ("Học phần:", "Phân tích Hệ thống Thông tin"),
         ("Giảng viên hướng dẫn:", "TS. Đặng Hùng Vĩ"),
-        ("Nhóm sinh viên thực hiện:", "Xu Xì Po"),
-        ("Sinh viên phụ trách đề tài:", "Trương Gia Thịnh (Nhóm trưởng) – 24CNTT2 (29/04/2006)\n"
-                                      "Lê Xuân Quốc Tịnh – 24CNTT2 (09/07/2006)\n"
-                                      "Võ Thanh Hoàng Gia – 24CNTT2 (24/09/2006)\n"
-                                      "Nguyễn Quốc Tín – 24CNTT1 (08/08/2006)\n"
-                                      "Phạm Quốc Hưng – 24CNTT1 (03/03/2006)"),
-        ("Kho mã nguồn GitHub (MVC):", "https://github.com/tspray2904/Nh-m-Xu-X-Po"),
+        ("Nhóm thực hiện:", "Nhóm Xu Xì Po"),
+        ("Sinh viên thực hiện:", "Trương Gia Thịnh (Nhóm trưởng) – 24CNTT2 (29/04/2006)\n"
+                                "Lê Xuân Quốc Tịnh – 24CNTT2 (09/07/2006)\n"
+                                "Võ Thanh Hoàng Gia – 24CNTT2 (24/09/2006)\n"
+                                "Nguyễn Quốc Tín – 24CNTT1 (08/08/2006)\n"
+                                "Phạm Quốc Hưng – 24CNTT1 (03/03/2006)"),
+        ("Kho mã nguồn GitHub:", "https://github.com/tspray2904/Nh-m-Xu-X-Po"),
         ("Link Web Cloud (Online):", "https://pickleball-50b-nguyen-du.onrender.com"),
-        ("Lớp học phần:", "Phân tích Hệ thống Thông tin"),
-        ("Khóa học & Thời gian:", "2024 - 2028 (Học kỳ 1 năm học 2026 - 2027) – Đà Nẵng, 12/2026")
     ]
     for r_idx, (k, v) in enumerate(info_data):
         row = info_tbl.rows[r_idx]
-        row.cells[0].width = Inches(2.6)
-        row.cells[1].width = Inches(3.9)
+        row.cells[0].width = Inches(2.1)
+        row.cells[1].width = Inches(4.2)
+        set_cell_margins(row.cells[0], 30, 30, 50, 50)
+        set_cell_margins(row.cells[1], 30, 30, 50, 50)
         p0 = row.cells[0].paragraphs[0]
+        p0.paragraph_format.space_after = Pt(1)
         r0 = p0.add_run(k)
         r0.bold = True
-        r0.font.name = "Arial"
-        r0.font.size = Pt(10)
-        r0.font.color.rgb = RGBColor(15, 23, 42)
+        r0.font.name = "Times New Roman"
+        r0.font.size = Pt(11.5)
+        r0.font.color.rgb = BLACK
 
         p1 = row.cells[1].paragraphs[0]
+        p1.paragraph_format.space_after = Pt(1)
+        p1.paragraph_format.line_spacing = 1.15
         r1 = p1.add_run(v)
-        r1.font.name = "Arial"
-        r1.font.size = Pt(10)
-        r1.font.color.rgb = RGBColor(51, 65, 85)
+        r1.font.name = "Times New Roman"
+        r1.font.size = Pt(11.5)
+        r1.font.color.rgb = BLACK
 
-    doc.add_page_break()
+    p_loc = doc.add_paragraph()
+    p_loc.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_loc.paragraph_format.space_before = Pt(20)
+    r_loc = p_loc.add_run("Đà Nẵng, tháng 12 năm 2026")
+    r_loc.bold = True
+    r_loc.font.name = "Times New Roman"
+    r_loc.font.size = Pt(14)
+    r_loc.font.color.rgb = BLACK
+
+    # Ngắt Section mới cho phần nội dung (bỏ khung viền bìa, bật đánh số trang)
+    content_sec = doc.add_section(WD_SECTION.NEW_PAGE)
+    content_sec.top_margin = Inches(0.98)
+    content_sec.bottom_margin = Inches(0.98)
+    content_sec.left_margin = Inches(1.18)
+    content_sec.right_margin = Inches(0.79)
+    content_sec.page_width = Inches(8.27)
+    content_sec.page_height = Inches(11.69)
+    remove_page_border(content_sec)
+    add_footer_page_number(content_sec)
 
     # --------------------------------------------------------------------------
     # 1. ĐẶT TÊN ĐỀ TÀI & TỔNG QUAN HỆ THỐNG
