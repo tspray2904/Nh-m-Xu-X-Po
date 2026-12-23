@@ -621,13 +621,13 @@ def build_section_5_6_7(doc):
 
     headers_team = ["STT", "Họ và Tên", "Ngày Sinh / Lớp", "Vai Trò Trong Dự Án", "Nhiệm Vụ Cụ Thể Phụ Trách", "Tỷ Lệ Đóng Góp"]
     data_team = [
-        ["1", "Trương Gia Thịnh", "29-04-2006\n24CNTT2", "Nhóm trưởng / Backend & Kiến trúc hệ thống", "Chịu trách nhiệm tổng thể dự án, phát triển Controller Đặt sân, Timeline 30 phút & Check-in QR (mod_booking_Thinh), tổng hợp báo cáo.", "100%"],
-        ["2", "Lê Xuân Quốc Tịnh", "09-07-2006\n24CNTT2", "Data Architect / Thiết kế & Vận hành CSDL", "Thiết kế mô hình CSDL 3NF 20 bảng, từ điển dữ liệu, vẽ sơ đồ ERD Mục 6 và phụ trách toàn bộ Tầng Model (web_demo/models/ & database/).", "100%"],
-        ["3", "Võ Thanh Hoàng Gia", "24-09-2006\n24CNTT2", "Frontend Lead / UI-UX Designer", "Khảo sát 5 website benchmark Mục 1, thiết kế giao diện 4 Portal trực quan và phụ trách Tầng View MVC (web_demo/views/).", "100%"],
-        ["4", "Nguyễn Quốc Tín", "08-08-2006\n24CNTT1", "Business Analyst (BA) & Nghiệp vụ POS/Sự cố", "Đặc tả 38 thực thể Mục 3, cây phân rã chức năng & 40 bảng IPO Mục 4, phát triển Controller POS Quầy & Khóa sân Sự cố (mod_pos_incident_Tin).", "100%"],
-        ["5", "Phạm Quốc Hưng", "03-03-2006\n24CNTT1", "QA-QC Lead, Admin & Cloud DevOps", "Xây dựng kịch bản kiểm thử, ma trận CRUD Mục 5, phát triển Controller HLV Sân 4 & Admin/Backup (mod_coach_admin_Hung) và cấu hình Cloud Server.", "100%"]
+        ["1", "Trương Gia Thịnh", "29-04-2006\n24CNTT2", "Nhóm trưởng / Backend & Kiến trúc hệ thống", "Chịu trách nhiệm tổng thể dự án, phát triển Controller Đặt sân, Timeline 30 phút & Check-in QR (mod_booking_Thinh) và web_demo/app.py, tổng hợp báo cáo.", "30%"],
+        ["2", "Lê Xuân Quốc Tịnh", "09-07-2006\n24CNTT2", "Data Architect / Thiết kế & Vận hành CSDL", "Thiết kế mô hình CSDL 3NF 20 bảng, từ điển dữ liệu, vẽ sơ đồ ERD Mục 6 và phụ trách toàn bộ Tầng Model (web_demo/models/ & database/).", "20%"],
+        ["3", "Võ Thanh Hoàng Gia", "24-09-2006\n24CNTT2", "Frontend Lead / UI-UX Designer", "Khảo sát 5 website benchmark Mục 1, thiết kế giao diện 5 Portals trực quan và phụ trách Tầng View MVC (web_demo/views/).", "20%"],
+        ["4", "Nguyễn Quốc Tín", "08-08-2006\n24CNTT1", "Business Analyst (BA) & Nghiệp vụ POS/Sự cố", "Đặc tả 38 thực thể Mục 3, cây phân rã chức năng & 40 bảng IPO Mục 4, phát triển Controller POS Quầy & Khóa sân Sự cố (mod_pos_incident_Tin).", "20%"],
+        ["5", "Phạm Quốc Hưng", "03-03-2006\n24CNTT1", "QA-QC Lead, Admin & Cloud DevOps", "Xây dựng kịch bản kiểm thử, ma trận CRUD Mục 5, phát triển Controller HLV Sân 4 & Admin/Backup (mod_coach_admin_Hung) và cấu hình Cloud Server.", "10%"]
     ]
-    format_general_table(doc, headers_team, data_team, [0.5, 1.6, 1.1, 1.9, 3.2, 0.7])
+    format_general_table(doc, headers_team, data_team, [0.5, 1.5, 1.05, 1.8, 2.75, 0.7], align_center_cols=[0, 2, 5])
 
     # 7.2 Lộ trình 15 tuần
     add_heading_2(doc, "7.2. Lộ Trình Kế Hoạch Triển Khai Dự Án 15 Tuần (6 Giai Đoạn)")

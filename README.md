@@ -13,13 +13,13 @@
 
 Dự án được tổ chức theo **kiến trúc MVC (Model - View - Controller)** với Flask Blueprints, phân tách rõ ràng thư mục phụ trách cho **5 thành viên** trong nhóm Xu Xì Po:
 
-| STT | Họ và Tên | Ngày sinh | Lớp | Vai trò | Tầng MVC / Mô đun | Thư mục phụ trách trên GitHub |
-| :---: | :--- | :---: | :---: | :--- | :--- | :--- |
-| **1** | **Trương Gia Thịnh** | 29-04-2006 | 24CNTT2 | Nhóm trưởng / Backend & Kiến trúc | Controller: Đặt sân, Timeline & Check-in QR | [`web_demo/controllers/mod_booking_Thinh/`](web_demo/controllers/mod_booking_Thinh/) & [`web_demo/app.py`](web_demo/app.py) |
-| **2** | **Lê Xuân Quốc Tịnh** | 09-07-2006 | 24CNTT2 | Data Architect / CSDL 3NF | Model & CSDL 3NF (20 bảng) | [`web_demo/models/`](web_demo/models/) & [`database/`](database/) |
-| **3** | **Võ Thanh Hoàng Gia** | 24-09-2006 | 24CNTT2 | Frontend Lead / UI-UX Designer | View: Giao diện 4 Cổng Portal | [`web_demo/views/`](web_demo/views/) |
-| **4** | **Nguyễn Quốc Tín** | 08-08-2006 | 24CNTT1 | Senior BA / Nghiệp vụ POS & Sự cố | Controller: Bán hàng POS & Khóa sân Sự cố | [`web_demo/controllers/mod_pos_incident_Tin/`](web_demo/controllers/mod_pos_incident_Tin/) |
-| **5** | **Phạm Quốc Hưng** | 03-03-2006 | 24CNTT1 | QA-QC, Admin & Cloud DevOps | Controller: HLV Sân 4, Admin Audit & Cloud | [`web_demo/controllers/mod_coach_admin_Hung/`](web_demo/controllers/mod_coach_admin_Hung/) & cấu hình Cloud gốc |
+| STT | Họ và Tên | Ngày sinh | Lớp | Vai trò | Tầng MVC / Mô đun | Thư mục phụ trách trên GitHub | Đóng góp |
+| :---: | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
+| **1** | **Trương Gia Thịnh** | 29-04-2006 | 24CNTT2 | Nhóm trưởng / Backend & Kiến trúc | Controller: Đặt sân, Timeline & Check-in QR | [`web_demo/controllers/mod_booking_Thinh/`](web_demo/controllers/mod_booking_Thinh/) & [`web_demo/app.py`](web_demo/app.py) | **30%** |
+| **2** | **Lê Xuân Quốc Tịnh** | 09-07-2006 | 24CNTT2 | Data Architect / CSDL 3NF | Model & CSDL 3NF (20 bảng) | [`web_demo/models/`](web_demo/models/) & [`database/`](database/) | **20%** |
+| **3** | **Võ Thanh Hoàng Gia** | 24-09-2006 | 24CNTT2 | Frontend Lead / UI-UX Designer | View: Giao diện 5 Portals | [`web_demo/views/`](web_demo/views/) | **20%** |
+| **4** | **Nguyễn Quốc Tín** | 08-08-2006 | 24CNTT1 | Senior BA / Nghiệp vụ POS & Sự cố | Controller: Bán hàng POS & Khóa sân Sự cố | [`web_demo/controllers/mod_pos_incident_Tin/`](web_demo/controllers/mod_pos_incident_Tin/) | **20%** |
+| **5** | **Phạm Quốc Hưng** | 03-03-2006 | 24CNTT1 | QA-QC, Admin & Cloud DevOps | Controller: HLV Sân 4, Admin Audit & Cloud | [`web_demo/controllers/mod_coach_admin_Hung/`](web_demo/controllers/mod_coach_admin_Hung/) & cấu hình Cloud gốc | **10%** |
 
 ### Cây thư mục dự án chuẩn MVC:
 ```text
