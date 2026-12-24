@@ -9,3 +9,4 @@
   - `POST /api/bookings/member`: Đặt sân thành viên Gold (Giảm 10% + Voucher + Trừ ví).
   - `POST /api/bookings/walkin`: Lễ tân tạo đơn trực tiếp cho khách tại quầy.
   - `POST /api/bookings/checkin`: Quét mã QR Check-in khách vào sân.
+  - `POST /api/bookings/cancel`: Nhân viên quầy hủy đơn đặt sân, giải phóng khung giờ và hoàn tiền ví (nếu là Thành viên).

@@ -351,3 +351,80 @@ class CourtBookingModel:
         conn.commit()
         conn.close()
         return {"status": "success", "message": "Quét mã QR Check-in thành công! Khách đã vào sân thi đấu."}, 200
+
+    @staticmethod
+    def cancel_booking(booking_id, reason="Nhân viên hủy sân theo yêu cầu khách tại quầy"):
+        if not booking_id:
+            return {"status": "error", "message": "Thiếu mã đơn đặt sân cần hủy!"}, 400
+
+        conn = get_db()
+        cursor = conn.cursor()
+
+        cursor.execute(
+            """
+            SELECT b.id, b.booking_code, b.booking_type, b.user_id, b.final_amount,
+                   b.payment_status, b.booking_status, b.check_in_at,
+                   bs.court_id, bs.start_time, bs.end_time, c.name as court_name
+            FROM bookings b
+            LEFT JOIN booking_slots bs ON b.id = bs.booking_id
+            LEFT JOIN courts c ON bs.court_id = c.id
+            WHERE b.id = ?
+            """,
+            (int(booking_id),),
+        )
+        booking = cursor.fetchone()
+        if not booking:
+            conn.close()
+            return {"status": "error", "message": f"Không tìm thấy đơn đặt sân #{booking_id}!"}, 404
+
+        if booking["booking_status"] == "CANCELLED":
+            conn.close()
+            return {"status": "error", "message": f"Đơn {booking['booking_code']} đã bị hủy trước đó!"}, 400
+
+        if booking["check_in_at"]:
+            conn.close()
+            return {"status": "error", "message": f"Đơn {booking['booking_code']} đã Check-in vào sân, không thể hủy!"}, 400
+
+        refund_msg = ""
+        new_payment_status = booking["payment_status"]
+        if booking["booking_type"] == "ONLINE_MEMBER" and booking["user_id"] and booking["final_amount"]:
+            cursor.execute(
+                "UPDATE memberships SET wallet_balance = wallet_balance + ? WHERE user_id = ?",
+                (booking["final_amount"], booking["user_id"]),
+            )
+            new_payment_status = "REFUNDED"
+            refund_msg = f" Đã hoàn {booking['final_amount']:,.0f}đ về Ví thành viên."
+        elif booking["payment_status"] == "PAID":
+            new_payment_status = "REFUNDED"
+            refund_msg = f" Đánh dấu hoàn tiền {booking['final_amount']:,.0f}đ cho khách."
+
+        cursor.execute(
+            """
+            UPDATE bookings
+            SET booking_status = 'CANCELLED', payment_status = ?, cancellation_reason = ?
+            WHERE id = ?
+            """,
+            (new_payment_status, reason, int(booking_id)),
+        )
+
+        slot_txt = (
+            f"{booking['court_name']} ({booking['start_time'][:5]}-{booking['end_time'][:5]})"
+            if booking["court_name"] and booking["start_time"]
+            else f"Đơn #{booking_id}"
+        )
+        log_audit(
+            conn,
+            3,
+            "STAFF_CANCEL_BOOKING",
+            "bookings",
+            int(booking_id),
+            f"Nhân viên Lê Văn Trực Ca hủy đơn {booking['booking_code']} - {slot_txt}. Lý do: {reason}.{refund_msg}",
+        )
+        conn.commit()
+        conn.close()
+
+        return {
+            "status": "success",
+            "message": f"Đã hủy đơn {booking['booking_code']} ({slot_txt}) và giải phóng lịch sân thành công!{refund_msg}",
+            "booking_code": booking["booking_code"],
+        }, 200

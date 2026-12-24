@@ -72,3 +72,13 @@ def checkin():
         code=data.get("code"),
     )
     return jsonify(resp), code
+
+
+@booking_bp.route("/api/bookings/cancel", methods=["POST"])
+def cancel_booking():
+    data = request.json or {}
+    resp, code = CourtBookingModel.cancel_booking(
+        booking_id=data.get("booking_id"),
+        reason=data.get("reason", "Nhân viên hủy sân theo yêu cầu khách tại quầy"),
+    )
+    return jsonify(resp), code
